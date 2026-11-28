@@ -21512,8 +21512,8 @@
       "area": "Battersea Power Station",
       "location": "Battersea Power Station",
       "address": "Ground Floor, Turbine Hall A, The Power Station, Battersea Power Station, London",
-      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Tea & Chai",
+      "description": "Coffee shop at Battersea Power Station. Check the current drinks and food menu, dietary information and opening hours directly.",
+      "category": "Coffee Shops",
       "openingHours": "HOURS MON 8:00-21:00 TUES 8:00-21:00 WEDS 8:00-21:00 THURS 8:00-21:00 FRI 8:00-21:00 SAT 8:00-21:00 SUN 10:00-19:00",
       "sourceName": "Battersea Power Station official directory",
       "sourceUrl": "https://batterseapowerstation.co.uk/retailers/arabica/",
@@ -21529,7 +21529,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%25%20Arabica%20Ground%20Floor%2C%20Turbine%20Hall%20A%2C%20The%20Power%20Station%20Battersea%20Power%20Station",
-      "cuisine": "Tea and matcha"
+      "cuisine": "Coffee and tea"
     },
     {
       "id": "w12-battersea-arcade",
@@ -21537,8 +21537,8 @@
       "area": "Battersea Power Station",
       "location": "Battersea Power Station",
       "address": "North Entrance, Level 1, The Power Station, Battersea Power Station, London",
-      "description": "Food destination at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Restaurants",
+      "description": "Food hall at Battersea Power Station with a range of chef-led kitchens, restaurants and bars. Check current vendors, menus and opening hours directly.",
+      "category": "Markets",
       "openingHours": "HOURS MON 12:00 - 22:00 TUES 12:00 - 22:00 WEDS 12:00 - 22:00 THURS 12:00 - 23:00 FRI 12:00 - 23:00 SAT 11:00 - 23:00 SUN 11:00 - 20:30",
       "sourceName": "Battersea Power Station official directory",
       "sourceUrl": "https://batterseapowerstation.co.uk/retailers/arcade/",
@@ -21554,7 +21554,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Arcade%20North%20Entrance%2C%20Level%201%2C%20The%20Power%20Station%20Battersea%20Power%20Station",
-      "cuisine": "Indian"
+      "cuisine": "Food hall and international kitchens"
     },
     {
       "id": "w12-battersea-bao-noodle-shop",
@@ -21612,8 +21612,8 @@
       "area": "Battersea Power Station",
       "location": "Battersea Power Station",
       "address": "Upper Ground Floor, Turbine Hall B, The Power Station, Battersea Power Station, London",
-      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Tea & Chai",
+      "description": "Coffee shop at Battersea Power Station. Check the current drinks and food menu, dietary information and opening hours directly.",
+      "category": "Coffee Shops",
       "openingHours": "HOURS MON 07:30 - 20:00 TUES 07:30 - 20:00 WEDS 07:30 - 20:00 THURS 07:30 - 20:00 FRI 07:30 - 20:00 SAT 08:00 - 21:00 SUN 09:00 - 19:00",
       "sourceName": "Battersea Power Station official directory",
       "sourceUrl": "https://batterseapowerstation.co.uk/retailers/blank-street-battersea-power-station/",
@@ -21629,7 +21629,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Blank%20Street%20Battersea%20Power%20Station%20Upper%20Ground%20Floor%2C%20Turbine%20Hall%20B%2C%20The%20Power%20Station%20Battersea%20Power%20Station",
-      "cuisine": "Tea and matcha"
+      "cuisine": "Coffee and matcha"
     },
     {
       "id": "w12-battersea-bread-street-kitchen-bar",
@@ -21762,8 +21762,8 @@
       "area": "Battersea Power Station",
       "location": "Battersea Power Station",
       "address": "Ground and Upper Ground Floors, Electric Boulevard, Battersea Power Station",
-      "description": "Café or bakery at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Coffee Shops",
+      "description": "Bombay-inspired restaurant at Battersea Power Station serving breakfast, lunch and dinner, with chai on the menu. Check current menus, bookings and dietary details directly.",
+      "category": "Restaurants",
       "openingHours": "HOURS MON 08:00 - 23:00 TUES 08:00 - 23:00 WEDS 08:00 - 23:00 THURS 08:00 - 23:00 FRI 08:00 - 00:00 SAT 09:00 - 00:00 SUN 09:00 - 23:00",
       "sourceName": "Battersea Power Station official directory",
       "sourceUrl": "https://batterseapowerstation.co.uk/retailers/dishoom/",
@@ -21779,7 +21779,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Dishoom%20Ground%20and%20Upper%20Ground%20Floors%2C%20Electric%20Boulevard%2C%20Battersea%20Power%20Station%20Battersea%20Power%20Station",
-      "cuisine": "Café food and drinks"
+      "cuisine": "Indian"
     },
     {
       "id": "w12-battersea-duck-rice",
@@ -22039,8 +22039,8 @@
       "area": "Battersea Power Station",
       "location": "Battersea Power Station",
       "address": "Circus Road West, Battersea Power Station",
-      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Tea & Chai",
+      "description": "Patisserie at Battersea Power Station. Check the current drinks and food menu, dietary information and opening hours directly.",
+      "category": "Coffee Shops",
       "openingHours": "HOURS MON 11:00 - 21:30 TUES 11:00 - 21:30 WEDS 11:00 - 21:30 THURS 11:00 - 21:30 FRI 10:00 - 21:30 SAT 10:00 - 21:30 SUN 10:00 - 21:30",
       "sourceName": "Battersea Power Station official directory",
       "sourceUrl": "https://batterseapowerstation.co.uk/retailers/kova-patisserie/",
@@ -22056,7 +22056,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kova%20Patisserie%20Circus%20Road%20West%2C%20Battersea%20Power%20Station%20Battersea%20Power%20Station",
-      "cuisine": "Tea and matcha"
+      "cuisine": "Patisserie and tea"
     },
     {
       "id": "w12-battersea-laderach",
@@ -22291,8 +22291,8 @@
       "area": "Battersea Power Station",
       "location": "Battersea Power Station",
       "address": "Upper Ground Floor, Turbine Hall A, The Power Station, Battersea Power Station, London",
-      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Tea & Chai",
+      "description": "Bakery and café at Battersea Power Station. Check the current drinks and food menu, dietary information and opening hours directly.",
+      "category": "Coffee Shops",
       "openingHours": "HOURS MON 07:30 - 20:00 TUES 07:30 - 20:00 WEDS 07:30 - 20:00 THURS 07:30 - 20:00 FRI 07:30 - 20:00 SAT 07:30 - 20:00 SUN 07:30 - 18:00",
       "sourceName": "Battersea Power Station official directory",
       "sourceUrl": "https://batterseapowerstation.co.uk/retailers/paris-baguette/",
@@ -22308,7 +22308,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Paris%20Baguette%20Upper%20Ground%20Floor%2C%20Turbine%20Hall%20A%2C%20The%20Power%20Station%20Battersea%20Power%20Station",
-      "cuisine": "Tea and matcha"
+      "cuisine": "Bakery and café drinks"
     },
     {
       "id": "w12-battersea-poke-house",
@@ -22569,8 +22569,8 @@
       "area": "Battersea Power Station",
       "location": "Battersea Power Station",
       "address": "Circus Road West, Circus West Village, Battersea Power Station",
-      "description": "Café or bakery at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Coffee Shops",
+      "description": "Grocery and deli shop at Battersea Power Station with international produce, bakery items and café drinks. Check the current range and opening hours directly.",
+      "category": "Local Spots",
       "openingHours": "HOURS MON 07:00 - 23:00 TUES 07:00 - 23:00 WEDS 07:00 - 23:00 THURS 07:00 - 23:00 FRI 07:00 - 23:00 SAT 07:00 - 23:00 SUN 12:00 - 18:00",
       "sourceName": "Battersea Power Station official directory",
       "sourceUrl": "https://batterseapowerstation.co.uk/retailers/the-battersea-general-store/",
@@ -22586,7 +22586,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Battersea%20General%20Store%20Circus%20Road%20West%2C%20Circus%20West%20Village%2C%20Battersea%20Power%20Station%20Battersea%20Power%20Station",
-      "cuisine": "Café food and drinks"
+      "cuisine": "Groceries and deli"
     },
     {
       "id": "w12-battersea-the-feel-good-bakery",
@@ -22955,8 +22955,8 @@
       "area": "South Bank & Waterloo",
       "location": "South Bank & Waterloo",
       "address": "Beany Green, Belvedere Road, London, UK",
-      "description": "Beany Green at South Bank & Waterloo. Check current menus, dietary details, opening hours and reservations directly.",
-      "category": "Restaurants",
+      "description": "Coffee stop by the pedestrian bridge linking Southbank Centre and Charing Cross station. Check the current drinks menu and opening hours directly.",
+      "category": "Coffee Shops",
       "openingHours": "Check current hours with the venue",
       "sourceName": "South Bank London official destination directory",
       "sourceUrl": "https://southbank.london/eat-and-drink/beany-green",
@@ -22972,7 +22972,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Beany%20Green%20Beany%20Green%2C%20Belvedere%20Road%2C%20London%2C%20UK%20South%20Bank%20%26%20Waterloo",
-      "cuisine": "Food and drinks",
+      "cuisine": "Coffee and café drinks",
       "lat": 51.5057381,
       "lng": -0.1180479
     },
@@ -23063,8 +23063,8 @@
       "area": "South Bank & Waterloo",
       "location": "South Bank & Waterloo",
       "address": "Caffè Nero, Barge House Street, London, UK",
-      "description": "Food destination at South Bank & Waterloo. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Restaurants",
+      "description": "Coffee shop at Oxo Tower Wharf in South Bank. Check the current drinks and food menu and opening hours directly.",
+      "category": "Coffee Shops",
       "openingHours": "Check current hours with the venue",
       "sourceName": "South Bank London official destination directory",
       "sourceUrl": "https://southbank.london/eat-and-drink/caffè-nero",
@@ -23080,7 +23080,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8%20Nero%20Caff%C3%A8%20Nero%2C%20Barge%20House%20Street%2C%20London%2C%20UK%20South%20Bank%20%26%20Waterloo",
-      "cuisine": "Food and drinks",
+      "cuisine": "Coffee and café drinks",
       "lat": 51.508413,
       "lng": -0.1084642
     },
@@ -24143,8 +24143,8 @@
       "area": "South Bank & Waterloo",
       "location": "South Bank & Waterloo",
       "address": "Southbank Centre Food Market, London, UK",
-      "description": "Food destination at South Bank & Waterloo. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Restaurants",
+      "description": "Street food market at Southbank Centre. Check current traders, market days, opening hours and dietary information directly.",
+      "category": "Markets",
       "openingHours": "Check current hours with the venue",
       "sourceName": "South Bank London official destination directory",
       "sourceUrl": "https://southbank.london/eat-and-drink/southbank-centre-food-market",
@@ -24160,7 +24160,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Southbank%20Centre%20Food%20Market%20Southbank%20Centre%20Food%20Market%2C%20London%2C%20UK%20South%20Bank%20%26%20Waterloo",
-      "cuisine": "Food and drinks",
+      "cuisine": "Street food",
       "lat": 51.5055625,
       "lng": -0.1159375
     },
@@ -24170,8 +24170,8 @@
       "area": "South Bank & Waterloo",
       "location": "South Bank & Waterloo",
       "address": "St. Johns Church, Waterloo, Waterloo Road, London, UK",
-      "description": "Food destination at South Bank & Waterloo. Check current menus, dietary details, reservations and opening times directly.",
-      "category": "Restaurants",
+      "description": "Food court at St John’s Waterloo. Check current traders, service times and dietary details directly.",
+      "category": "Markets",
       "openingHours": "Check current hours with the venue",
       "sourceName": "South Bank London official destination directory",
       "sourceUrl": "https://southbank.london/eat-and-drink/st-johns-waterloo-food-court",
@@ -24187,7 +24187,7 @@
       "imageRightsConfirmed": false,
       "imageRightsStatus": "Source-published promotional image; no open licence asserted",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=St%20John%E2%80%99s%20Waterloo%20Food%20Court%20St.%20Johns%20Church%2C%20Waterloo%2C%20Waterloo%20Road%2C%20London%2C%20UK%20South%20Bank%20%26%20Waterloo",
-      "cuisine": "Food and drinks",
+      "cuisine": "Street food",
       "lat": 51.5044511,
       "lng": -0.1122634
     },
