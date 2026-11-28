@@ -4043,6 +4043,31 @@
       "imageIsIllustrative": false,
       "addressSourceUrl": "https://www.thedillylondon.com/contact",
       "imageOriginalUrl": "https://leicestersquare.london/imager/images/110893/Le-Meridien-Street-Blur_64b3258da402329ef59126db3dde98ca.jpeg"
+    },
+    {
+      "id": "w12-battersea-art-otel-london-battersea-power-station",
+      "name": "art'otel London Battersea Power Station",
+      "area": "Battersea Power Station",
+      "location": "Battersea Power Station",
+      "address": "Battersea Power Station estate, London",
+      "description": "Hotel in Battersea Power Station. Check current room availability, rates, facilities and check-in details directly with the property.",
+      "category": "Hotels",
+      "openingHours": "HOURS MON 00:00 - 00:00 TUES 00:00 - 00:00 WEDS 00:00 - 00:00 THURS 00:00 - 00:00 FRI 00:00 - 00:00 SAT 00:00 - 00:00 SUN 00:00 - 00:00",
+      "sourceName": "Battersea Power Station official directory",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/artotel/",
+      "websiteUrl": "https://batterseapowerstation.co.uk/retailers/artotel/",
+      "sourceCheckedAt": "2026-11-26",
+      "openingStatusVerified": false,
+      "listingStatus": "Listed",
+      "partnerConfirmed": false,
+      "imageOriginalUrl": "https://batterseapowerstation.co.uk/content/uploads/2022/08/2022_ALB_RooftopPool-1600x919.jpg",
+      "image": "/images/london-more/w12-battersea-art-otel-london-battersea-power-station.webp",
+      "imageCredit": "art'otel London Battersea Power Station / Battersea Power Station",
+      "imageSourceUrl": "https://batterseapowerstation.co.uk/retailers/artotel/",
+      "imageRightsConfirmed": false,
+      "imageRightsStatus": "Source-published promotional image; no open licence asserted",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=art%27otel%20London%20Battersea%20Power%20Station%20Battersea%20Power%20Station%20estate%2C%20London%20Battersea%20Power%20Station",
+      "addressNote": "Estate location; check source for the current unit and entrance"
     }
   ]
 }
