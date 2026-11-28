@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const repairs = require('../data/seed-description-repairs.json');
+const { seedDescriptionRepair } = require('./seed-description-repairs');
+const [id, previous] = Object.entries(repairs.shopping)[0];
+const desired = { sourceUrl: previous.sourceUrl, description: 'Reviewed shop description' };
+assert.deepEqual(seedDescriptionRepair('shopping', id, previous, desired), { description: desired.description });
+assert.deepEqual(seedDescriptionRepair('shopping', id, { ...previous, description: 'Edited manually' }, desired), {});
+assert.deepEqual(seedDescriptionRepair('shopping', id, { ...previous, sourceUrl: 'https://example.com/editor-source' }, desired), {});
+assert.deepEqual(seedDescriptionRepair('shopping', id, previous, { ...desired, sourceUrl: 'https://example.com/other' }), {});
+assert.deepEqual(seedDescriptionRepair('shopping', 'unlisted-card', previous, desired), {});
+assert.deepEqual(seedDescriptionRepair('shopping', id, previous, { ...desired, description: undefined }), {});
+assert.deepEqual(seedDescriptionRepair('shopping', id, desired, { ...desired, description: 'Later seed change' }), {});
+console.log('7 description repair checks passed');

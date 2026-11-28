@@ -1,0 +1,234 @@
+{
+  "food": {
+    "w12-battersea-arabica": {
+      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/arabica/"
+    },
+    "w12-battersea-arcade": {
+      "description": "Food destination at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/arcade/"
+    },
+    "w12-battersea-blank-street-battersea-power-station": {
+      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/blank-street-battersea-power-station/"
+    },
+    "w12-battersea-dishoom": {
+      "description": "Café or bakery at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/dishoom/"
+    },
+    "w12-battersea-kova-patisserie": {
+      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/kova-patisserie/"
+    },
+    "w12-battersea-paris-baguette": {
+      "description": "Tea and drinks spot at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/paris-baguette/"
+    },
+    "w12-battersea-the-battersea-general-store": {
+      "description": "Café or bakery at Battersea Power Station. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/the-battersea-general-store/"
+    },
+    "w12-south-beany-green": {
+      "description": "Beany Green at South Bank & Waterloo. Check current menus, dietary details, opening hours and reservations directly.",
+      "sourceUrl": "https://southbank.london/eat-and-drink/beany-green"
+    },
+    "w12-south-caffe-nero": {
+      "description": "Food destination at South Bank & Waterloo. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://southbank.london/eat-and-drink/caffè-nero"
+    },
+    "w12-south-southbank-centre-food-market": {
+      "description": "Food destination at South Bank & Waterloo. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://southbank.london/eat-and-drink/southbank-centre-food-market"
+    },
+    "w12-south-st-johns-waterloo-food-court": {
+      "description": "Food destination at South Bank & Waterloo. Check current menus, dietary details, reservations and opening times directly.",
+      "sourceUrl": "https://southbank.london/eat-and-drink/st-johns-waterloo-food-court"
+    }
+  },
+  "shopping": {
+    "w12-battersea-abercrombie-fitch": {
+      "description": "Beauty and fragrance at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/abercombie-fitch/"
+    },
+    "w12-battersea-allsaints": {
+      "description": "Beauty and fragrance at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/all-saints/"
+    },
+    "w12-battersea-anthropologie": {
+      "description": "Jewellery and watches at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/anthropologie/"
+    },
+    "w12-battersea-arcteryx": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/arcteryx/"
+    },
+    "w12-battersea-beeboon": {
+      "description": "Toys and gifts at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/beeboon/"
+    },
+    "w12-battersea-boots-beauty-store": {
+      "description": "Books and stationery at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/boots-beauty/"
+    },
+    "w12-battersea-chanel": {
+      "description": "Books and stationery at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/chanel/"
+    },
+    "w12-battersea-curated-makers": {
+      "description": "Jewellery and watches at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/curated-makers/"
+    },
+    "w12-battersea-david-clulow-opticians": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/david-clulow/"
+    },
+    "w12-battersea-duck-dry": {
+      "description": "Beauty and fragrance at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/duck-dry/"
+    },
+    "w12-battersea-genesis": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/genesis/"
+    },
+    "w12-battersea-holland-barrett": {
+      "description": "Beauty and fragrance at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/holland-barrett/"
+    },
+    "w12-battersea-lego": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/lego/"
+    },
+    "w12-battersea-lindex-kids": {
+      "description": "Toys and gifts at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/lindex-kids/"
+    },
+    "w12-battersea-m-s": {
+      "description": "Beauty and fragrance at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/marks-spencer/"
+    },
+    "w12-battersea-mango": {
+      "description": "Toys and gifts at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/mango/"
+    },
+    "w12-battersea-massimo-dutti": {
+      "description": "Beauty and fragrance at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/massimo-dutti/"
+    },
+    "w12-battersea-me-em": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/meandem/"
+    },
+    "w12-battersea-moyses-stevens": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/moyses-stevens/"
+    },
+    "w12-battersea-mulberry": {
+      "description": "Jewellery and watches at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/mulberry/"
+    },
+    "w12-battersea-nespresso": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/nespresso-pop-up/"
+    },
+    "w12-battersea-paul-edmonds-hair-beauty-salon": {
+      "description": "Books and stationery at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/paul-edmonds-hair-beauty-salon/"
+    },
+    "w12-battersea-polestar": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/polestar/"
+    },
+    "w12-battersea-pop-mart-roboshop": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/pop-mart-roboshop/"
+    },
+    "w12-battersea-postmark": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/postmark/"
+    },
+    "w12-battersea-r-w-wolf": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/r-w-wolf/"
+    },
+    "w12-battersea-ralph-lauren": {
+      "description": "Jewellery and watches at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/ralph-lauren/"
+    },
+    "w12-battersea-ray-ban": {
+      "description": "Books and stationery at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/ray-ban/"
+    },
+    "w12-battersea-reiss": {
+      "description": "Toys and gifts at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/reiss/"
+    },
+    "w12-battersea-rituals": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/rituals/"
+    },
+    "w12-battersea-rnlt": {
+      "description": "Books and stationery at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/rnlt/"
+    },
+    "w12-battersea-royal-selangor": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/royal-selangor/"
+    },
+    "w12-battersea-skechers": {
+      "description": "Toys and gifts at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/skechers/"
+    },
+    "w12-battersea-space-nk": {
+      "description": "Books and stationery at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/space-nk/"
+    },
+    "w12-battersea-the-north-face": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/the-north-face/"
+    },
+    "w12-battersea-zadig-voltaire": {
+      "description": "Specialist retail at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/zadigvoltaire/"
+    },
+    "w12-battersea-zara": {
+      "description": "Toys and gifts at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/zara/"
+    },
+    "w12-battersea-zara-home": {
+      "description": "Beauty and fragrance at Battersea Power Station. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://batterseapowerstation.co.uk/retailers/zara-home/"
+    },
+    "w12-south-bfi-shop": {
+      "description": "Specialist retail at South Bank & Waterloo. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://southbank.london/see-and-do/bfi-shop"
+    },
+    "w12-south-brand-academy": {
+      "description": "Specialist retail at South Bank & Waterloo. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://southbank.london/see-and-do/brand-academy"
+    },
+    "w12-south-furious-goose": {
+      "description": "Furious Goose at South Bank & Waterloo. Check current products and opening hours directly.",
+      "sourceUrl": "https://southbank.london/see-and-do/furious-goose"
+    },
+    "w12-south-jedeco": {
+      "description": "Jedeco at South Bank & Waterloo. Check current products and opening hours directly.",
+      "sourceUrl": "https://southbank.london/see-and-do/jedeco"
+    },
+    "w12-south-mr-gruber-s-shop": {
+      "description": "Specialist retail at South Bank & Waterloo. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://southbank.london/see-and-do/mr-grubers-shop"
+    },
+    "w12-south-south-bank-book-market": {
+      "description": "South Bank Book Market in South Bank & Waterloo. Check the current programme, booking requirements, tickets and accessibility directly before visiting.",
+      "sourceUrl": "https://southbank.london/see-and-do/south-bank-book-market"
+    },
+    "w12-south-southbank-centre-shop": {
+      "description": "Specialist retail at South Bank & Waterloo. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://southbank.london/see-and-do/southbank-centre-shop"
+    },
+    "w12-south-the-sidings": {
+      "description": "Specialist retail at South Bank & Waterloo. Browse the current range and check opening hours directly.",
+      "sourceUrl": "https://southbank.london/see-and-do/the-sidings"
+    }
+  }
+}
