@@ -3,15 +3,16 @@
 // manual "Import JSON -> Firebase" button in admin.
 //
 // Safety rule (same as the admin panel fix): for items that ALREADY exist
-// in Firestore, this NEVER overwrites image, gallery, or description -
-// those are the fields edited by hand in the admin panel. It only fills in
-// other fields (price, hours, tags, etc.) and adds brand new items in full.
+// in Firestore, images, galleries and descriptions are preserved for editors.
+// An explicit seed-description repair applies only when the saved text and
+// source still exactly match the recorded original import.
 
 const admin = require('firebase-admin');
 const fs = require('fs');
 const path = require('path');
 const { isDeepStrictEqual } = require('node:util');
 const { directoryKeys } = require('./directory-keys');
+const { seedDescriptionRepair } = require('./seed-description-repairs');
 
 const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_KEY);
 
@@ -136,6 +137,7 @@ async function syncSection(sectionFile) {
       if (sectionFile === 'nightlife') NIGHTLIFE_ADMIN_FIELDS.forEach(f => delete item[f]);
       if (sectionFile === 'events' || sectionFile === 'offers') REVIEW_FIELDS.forEach(f => delete item[f]);
       const existing = existingById.get(id);
+      Object.assign(item, seedDescriptionRepair(sectionFile, id, existing, items[i]));
       if (sectionFile === 'hidden-gems' &&
           HIDDEN_GEM_IMAGE_REPAIRS[id] &&
           new URL(existing.image || 'https://example.invalid').pathname === HIDDEN_GEM_IMAGE_REPAIRS[id]) {
