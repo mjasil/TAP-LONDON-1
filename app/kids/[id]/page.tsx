@@ -45,7 +45,7 @@ export default function KidsDetailPage() {
   return (
     <main style={{ minHeight: "100vh" }} className="bg-[#f9f7f2] dark:bg-[#0d0d1a]">
       <div style={{ position: "relative", height: "44vh", minHeight: "250px", overflow: "hidden" }}>
-        {item.image && <Image src={item.image} alt={item.name} fill priority sizes="100vw" style={{ objectFit: "cover" }} />}
+        {item.image && <Image src={item.image} alt={item.imageIsIllustrative ? 'Illustrative family activity image' : item.name} fill priority sizes="100vw" style={{ objectFit: "cover" }} />}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(26,26,46,0.88) 100%)" }} />
         <Link href="/kids" style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", borderRadius: "50px", padding: "7px 16px", fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none" }}>← Back</Link>
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "16px 20px 20px" }}>

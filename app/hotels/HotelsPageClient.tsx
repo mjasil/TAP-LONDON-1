@@ -5,7 +5,7 @@ import { fetchCollection } from '@/lib/firestore';
 import { availableCategories } from '@/lib/filterAvailability';
 import Link from 'next/link';
 
-const CATEGORIES = ['All', '5-star', '4-star', 'Budget', 'Family', 'Spa', 'Luxury'];
+const CATEGORIES = ['All', 'Hotels', '5-star', '4-star', 'Budget', 'Family', 'Spa', 'Luxury'];
 const AMENITY_FILTERS = ['Pool', 'Spa', 'Family Friendly', 'Restaurant', 'Gym'];
 const PAGE_SIZE = 24;
 
@@ -30,7 +30,7 @@ function HotelPhoto({ hotel, eager }: { hotel: any; eager: boolean }) {
     return <div role="img" aria-label={`Photo unavailable for ${hotel.name}`} style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#273441,#566775)', display: 'grid', placeItems: 'center', color: '#fff', fontSize: '0.8rem' }}>Photo unavailable</div>;
   }
 
-  return <img src={source} alt={hotel.name} loading={eager ? 'eager' : 'lazy'} decoding="async"
+  return <img src={source} alt={hotel.imageIsIllustrative ? 'Illustrative hotel image' : hotel.name} loading={eager ? 'eager' : 'lazy'} decoding="async"
     onError={() => source !== hotel.image && hotel.image ? setSource(hotel.image) : setFailed(true)}
     style={{ width: '100%', height: '100%', objectFit: 'cover' }} />;
 }
@@ -106,8 +106,10 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
               <div key={hotel.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)' }}>
                 <div style={{ position: 'relative', height: '180px' }}>
                   <HotelPhoto hotel={hotel} eager={index < 3} />
+                  {hotel.imageIsIllustrative && <span className="absolute bottom-10 left-2 rounded bg-navy/80 px-2 py-1 text-[10px] text-white">Illustrative photo</span>}
+                  {hotel.imageCredit && <span className="absolute bottom-2 right-2 max-w-[90%] truncate rounded bg-navy/80 px-2 py-1 text-[10px] text-white" title={`Photo: ${hotel.imageCredit} · ${hotel.imageLicense || 'see details'}`}>Photo: {hotel.imageCredit}</span>}
                   <div style={{ position: 'absolute', top: '12px', left: '12px', background: 'linear-gradient(135deg,#c9a84c,#f0d07a)', color: '#1a1a2e', padding: '4px 12px', borderRadius: '20px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.7rem', fontWeight: 700 }}>{hotel.category}</div>
-                  <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(0,0,0,0.6)', color: '#fff', padding: '4px 10px', borderRadius: '20px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.72rem', fontWeight: 600 }}>⭐ {hotel.rating}</div>
+                  {typeof hotel.rating === 'number' && Number.isFinite(hotel.rating) && <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(0,0,0,0.6)', color: '#fff', padding: '4px 10px', borderRadius: '20px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.72rem', fontWeight: 600 }}>⭐ {hotel.rating}</div>}
                 </div>
                 <div style={{ padding: '16px' }}>
                   <h3 className="text-navy dark:text-[#f9f7f2]" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', fontWeight: 700, margin: '0 0 6px' }}>{hotel.name}</h3>
@@ -121,9 +123,9 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
                       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.1rem', fontWeight: 700, color: '#c9a84c' }}>{hotel.priceRange}</div>
-                      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.66rem', color: '#888' }}>🚇 {hotel.nearestStation}</div>
+                      {hotel.nearestStation && <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.66rem', color: '#888' }}>🚇 {hotel.nearestStation}</div>}
                     </div>
-                    <a href={hotel.bookingUrl || hotel.mapsUrl} target="_blank" rel="noreferrer" style={{ background: '#1a1a2e', color: '#c9a84c', padding: '9px 18px', borderRadius: '8px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none' }}>Book Now</a>
+                    <a href={hotel.bookingUrl || hotel.mapsUrl} target="_blank" rel="noreferrer" style={{ background: '#1a1a2e', color: '#c9a84c', padding: '9px 18px', borderRadius: '8px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none' }}>{hotel.bookingUrl ? 'Book Now' : 'View location'}</a>
                   </div>
                   <Link href={`/hotels/${encodeURIComponent(hotel.id)}`} style={{ display: 'inline-block', marginTop: '12px', color: '#9b762a', fontFamily: "'DM Sans', sans-serif", fontSize: '0.78rem', fontWeight: 700 }}>View details →</Link>
                 </div>

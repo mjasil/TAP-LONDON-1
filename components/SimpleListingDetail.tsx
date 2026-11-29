@@ -62,7 +62,7 @@ export default function SimpleListingDetail({ section }: { section: Section }) {
   return (
     <main className="min-h-screen bg-[#f9f7f2] pb-16 dark:bg-[#0d0d1a]">
       <div className="relative mx-auto h-[42vh] min-h-[260px] max-h-[500px] max-w-[1400px] overflow-hidden bg-navy">
-        {item.image && <img src={item.image} alt={item.name} className="h-full w-full object-cover" />}
+        {item.image && <img src={item.image} alt={item.imageIsIllustrative ? 'Illustrative image' : item.name} className="h-full w-full object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/20 to-transparent" />
         <Link href={`/${config.path}`} className="absolute left-4 top-4 rounded-full border border-white/30 bg-navy/50 px-4 py-2 text-sm font-semibold text-white backdrop-blur">← Back</Link>
         <div className="absolute bottom-0 left-0 right-0 p-5">
