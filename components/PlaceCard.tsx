@@ -95,7 +95,7 @@ export default function PlaceCard({ item, mode = "place" }: PlaceCardProps) {
         {item.image && !imageFailed ? (
           <Image
             src={item.image}
-            alt={item.imageIsIllustrative ? 'Illustrative nightlife scene' : `${item.name} in London`}
+            alt={item.imageIsIllustrative ? `Illustrative ${category} image` : `${item.name} in London`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             loading="lazy"
@@ -109,7 +109,7 @@ export default function PlaceCard({ item, mode = "place" }: PlaceCardProps) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.48))]" />
 
         {item.imageIsIllustrative && item.image && !imageFailed && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-navy/80 px-2.5 py-1 text-[10px] font-semibold text-white">
+          <span className="absolute bottom-10 left-3 rounded-full bg-navy/80 px-2.5 py-1 text-[10px] font-semibold text-white">
             Illustrative photo
           </span>
         )}
