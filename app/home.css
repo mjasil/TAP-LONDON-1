@@ -268,3 +268,10 @@ html.dark .tap-home .tap-place-card { background: linear-gradient(145deg,#23343e
   .tap-home .tap-category-1 strong, .tap-home .tap-more-link:first-child strong { font-size: 24px; }
   .tap-home .tap-category-bottom svg { width: 16px; height: 16px; padding: 3px; }
 }
+@media (max-width: 380px) {
+  .tap-home .tap-category-bottom { gap: 8px; }
+  .tap-home .tap-category-bottom strong { font-size: 16px; }
+  .tap-home .tap-category-1 strong, .tap-home .tap-more-link:first-child strong { font-size: 20px; }
+  .tap-home .tap-category-grid .tap-category:not(.tap-category-1) .tap-category-bottom svg,
+  .tap-home .tap-more-link:not(:first-child) .tap-category-bottom svg { display: none; }
+}
