@@ -68,7 +68,7 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
   return (
     <main className="bg-[#f9f7f2] dark:bg-[#0d0d1a]" style={{ minHeight: '100vh' }}>
       {/* Hero */}
-      <div style={{ background: '#1a1a2e', padding: '60px 20px 40px' }}>
+      <div className="tap-hotels-hero" style={{ background: '#1a1a2e', padding: '60px 20px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.7rem', color: '#c9a84c', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase' as const, marginBottom: '10px' }}>Hotels</p>
           <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: '#ffffff', margin: '0 0 14px' }}>London Hotels</h1>
@@ -83,7 +83,7 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
 
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 20px 80px' }}>
         {/* Category tabs */}
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '28px', flexWrap: 'wrap' }}>
+        <div className="tap-hotels-tabs" role="group" aria-label="Hotel categories" style={{ display: 'flex', gap: '8px', marginBottom: '28px', flexWrap: 'wrap' }}>
           {availableCategories(items, CATEGORIES, (hotel: any, cat) =>
             hotel.category === cat || (cat === 'Spa' && (hotel.amenities || []).some((a: string) => /spa/i.test(a)))
           ).map(cat => (

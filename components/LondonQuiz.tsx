@@ -178,12 +178,13 @@ export default function LondonQuiz() {
               }}>What are you looking for today?</h2>
             </div>
 
-            <div style={{
+            <div className="tap-quiz-question-grid" style={{
               display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px'
             }}>
               {QUESTIONS.map((q, i) => (
                 <motion.button
                   key={q.key}
+                  className="tap-quiz-question"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}

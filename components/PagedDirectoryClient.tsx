@@ -101,14 +101,14 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
   const activeSearch = debouncedQuery.trim().length >= 2;
 
   return (
-    <div className="space-y-6">
+    <div className="tap-directory-controls space-y-4 sm:space-y-6">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
         <input
           type="search" value={query} onChange={event => setQuery(event.target.value)}
           placeholder={searchPlaceholder} aria-label={searchPlaceholder}
           className="min-h-12 w-full rounded-full border border-navy/15 bg-navy/5 px-5 text-sm text-navy outline-none focus:border-gold dark:border-cream/20 dark:bg-white/10 dark:text-cream"
         />
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Categories">
+        <div className="tap-filter-row flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Categories">
           {['All', ...tabs.filter(tab => tab !== 'All')].map(tab => (
             <button key={tab} type="button" onClick={() => setCategory(tab)}
               aria-pressed={category === tab}
@@ -121,7 +121,7 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
       </div>
 
       {filters.length > 0 && (
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Quick filters">
+        <div className="tap-filter-row flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Quick filters">
           {filters.map(option => (
             <button key={option.value} type="button" onClick={() => setFilter(filter === option.value ? '' : option.value)}
               aria-pressed={filter === option.value}
@@ -134,7 +134,7 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
 
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-navy/10 pb-4 dark:border-cream/15" aria-live="polite">
         <div className="flex items-baseline gap-3">
-          <strong className="font-heading text-3xl leading-none text-navy dark:text-cream sm:text-4xl">{loading || error ? '—' : page.total.toLocaleString()}</strong>
+          <strong className="tap-result-count font-heading text-3xl leading-none text-navy dark:text-cream sm:text-4xl">{loading || error ? '—' : page.total.toLocaleString()}</strong>
           <span className="text-sm font-bold text-ink/65 dark:text-cream/70">{page.total === 1 ? 'result' : 'results'}</span>
         </div>
         <Link href="/saved" className="inline-flex min-h-11 items-center text-sm font-bold text-gold">View saved places ({savedKeys.length}) →</Link>

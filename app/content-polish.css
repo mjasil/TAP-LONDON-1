@@ -1,0 +1,49 @@
+/* Public content typography. The approved navigation and its portal are outside this scope. */
+.tap-page-content, .tap-page-content * {
+  font-family: var(--font-poppins), Arial, sans-serif !important;
+}
+.tap-page-content :is(pre, code, pre *) { font-family: ui-monospace, monospace !important; }
+.tap-page-content :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+.tap-page-content :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+.tap-filter-row { scrollbar-width: none; scroll-snap-type: x proximity; }
+.tap-filter-row::-webkit-scrollbar { display: none; }
+.tap-filter-row > button { scroll-snap-align: start; }
+
+@media (max-width: 640px) {
+  .tap-page-content h1 { font-size: clamp(1.65rem, 7.2vw, 2rem) !important; line-height: 1.22 !important; letter-spacing: -.025em !important; font-weight: 600 !important; }
+  .tap-page-content h2 { font-size: clamp(1.25rem, 5.8vw, 1.5rem) !important; line-height: 1.3 !important; font-weight: 600 !important; }
+  .tap-page-content h3 { font-size: clamp(1.0625rem, 4.8vw, 1.25rem) !important; line-height: 1.35 !important; font-weight: 600 !important; }
+  .tap-page-content :is(input, select, textarea) { font-size: 16px !important; }
+  .tap-page-content .tap-directory-page { padding-top: 26px; padding-bottom: 36px; }
+  .tap-page-content .tap-directory-intro { margin-bottom: 24px; }
+  .tap-directory-intro > p:first-child { font-size: 10px; letter-spacing: .14em; }
+  .tap-directory-intro h1 { margin-top: 10px; }
+  .tap-directory-intro > p:last-child { margin-top: 12px; font-size: 14px; line-height: 1.7; }
+  .tap-directory-controls > div:first-child { gap: 12px; }
+  .tap-directory-controls input { min-height: 46px; padding-inline: 16px; }
+  .tap-directory-controls .tap-filter-row { gap: 6px; }
+  .tap-directory-controls .tap-filter-row > button { min-height: 44px; padding-inline: 14px; font-size: 12px; font-weight: 600; }
+  .tap-directory-controls .tap-result-count { font-size: 24px; }
+  .tap-directory-controls a[href="/saved"] { font-size: 12px; color: #876622; }
+  html.dark .tap-directory-controls a[href="/saved"] { color: #e1c779; }
+  .tap-page-content .tap-listing-image { height: 170px; }
+  .tap-page-content .tap-listing-body { padding: 16px; }
+  .tap-listing-body h2 { margin-top: 12px; font-size: 18px !important; line-height: 1.35 !important; }
+  .tap-listing-body > p { line-height: 1.65; }
+  .tap-listing-body > div:last-child { padding-top: 16px; }
+  .tap-nightlife-picks { padding: 16px; margin-bottom: 22px; border-radius: 16px; }
+  .tap-nightlife-picks > p { font-size: 10px; line-height: 1.5; letter-spacing: .1em; }
+  .tap-nightlife-picks h2 { font-size: 18px !important; }
+  .tap-nightlife-picks > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .tap-nightlife-picks a { display: flex; align-items: center; min-height: 44px; padding: 10px; font-size: 12px; line-height: 1.5; }
+  .tap-hotels-tabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; gap: 6px !important; padding-bottom: 4px; margin-bottom: 20px !important; }
+  .tap-hotels-tabs::-webkit-scrollbar { display: none; }
+  .tap-hotels-tabs > button { min-height: 44px; flex: 0 0 auto; padding: 8px 14px !important; font-size: 12px !important; }
+  .tap-hotels-hero { padding: 28px 16px 24px !important; }
+  .tap-hotels-hero p:last-of-type { margin-bottom: 20px !important; font-size: 14px !important; line-height: 1.7; }
+  .tap-site-footer > div:first-child { grid-template-columns: 1fr 1fr; gap: 26px 18px; padding-block: 32px; }
+  .tap-site-footer > div:first-child > div:first-child { grid-column: 1 / -1; }
+  .tap-site-footer > div:first-child > div:first-child > p:first-child { font-size: 22px; }
+  .tap-site-footer > div:first-child > div:first-child > p:last-child { margin-top: 10px; line-height: 1.7; }
+  .tap-site-footer a { overflow-wrap: anywhere; }
+}

@@ -7,15 +7,15 @@ export default async function NightlifePage() {
   const initialPage = await fetchDirectoryPage('nightlife');
   const latePicks = initialPage.items.filter(item => item.openLate === true).slice(0, 4);
   return (
-    <section className="px-4 py-12 sm:px-6 lg:px-8">
+    <section className="tap-directory-page px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-9 max-w-3xl">
+        <div className="tap-directory-intro mb-9 max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold">Nightlife</p>
           <h1 className="mt-3 font-heading text-4xl font-bold leading-tight text-navy dark:text-cream sm:text-5xl">London Nightlife</h1>
           <p className="mt-5 text-base leading-7 text-ink/70 dark:text-cream/70 sm:text-lg sm:leading-8"><strong className="font-bold text-navy dark:text-cream">Explore London after dark</strong> with bars, pubs, clubs and live music. {initialPage.total.toLocaleString()} places to browse.</p>
         </div>
         {latePicks.length > 0 && (
-          <div className="mb-8 rounded-[20px] border border-gold/25 bg-navy p-6 text-white">
+          <div className="tap-nightlife-picks mb-8 rounded-[20px] border border-gold/25 bg-navy p-6 text-white">
             <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#7ac9a0]">Late-night venues — check opening hours</p>
             <h2 className="mt-2 font-heading text-2xl font-bold">London after dark 🌙</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
