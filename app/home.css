@@ -58,11 +58,12 @@ html.dark .tap-home .tap-search input::placeholder { color: #d1d5d4 !important; 
 .tap-home .tap-category:hover .tap-category-image { transform: scale(1.05); }
 .tap-home .tap-category-tint { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,20,24,.82), rgba(10,20,24,.1) 62%, rgba(10,20,24,.22)); }
 .tap-home .tap-category-top { position: absolute; top: 22px; left: 24px; font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: #f5eee1; }
-.tap-home .tap-category-bottom { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
-.tap-home .tap-category-bottom strong { display: block; font-weight: 500; font-size: clamp(1.45rem, 2.5vw, 2.25rem); line-height: 1.04; }
-.tap-home .tap-category-1 strong { font-size: clamp(2.2rem, 4vw, 4rem); }
-.tap-home .tap-category-bottom small { display: block; margin-top: 7px; font-size: 12px; line-height: 1.35; color: #f2efe9; }
-.tap-home .tap-category-bottom svg { flex: none; padding: 5px; box-sizing: content-box; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; }
+.tap-home .tap-category-bottom { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tap-home .tap-category-bottom > span { flex: 1; min-width: 0; }
+.tap-home .tap-category-bottom strong { display: block; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
+.tap-home .tap-category-1 strong { font-size: 26px; }
+.tap-home .tap-category-bottom small { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; color: #f2efe9; }
+.tap-home .tap-category-bottom svg { flex: none; width: 18px; height: 18px; padding: 7px; box-sizing: content-box; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; }
 
 .tap-home .tap-featured { background: #fff; }
 .tap-home .tap-heading-inline { align-items: end; }
@@ -100,7 +101,7 @@ html.dark .tap-home .tap-search input::placeholder { color: #d1d5d4 !important; 
 .tap-home .tap-more-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 230px); gap: 16px; }
 .tap-home .tap-more-link:first-child { grid-column: span 2; grid-row: span 2; }
 .tap-home .tap-more-link:nth-child(n+6) { grid-column: span 2; }
-.tap-home .tap-more-link:first-child strong { font-size: clamp(2.2rem, 4vw, 4rem); }
+.tap-home .tap-more-link:first-child strong { font-size: 26px; }
 
 .tap-home .tap-quiz { padding: 70px 0; background: #1b2b35; color: #fff; }
 .tap-home .tap-nfc { background: #e9e7de; padding: 43px 0; }
@@ -148,9 +149,9 @@ html.dark .tap-home .tap-category strong { color: #fff; }
   .tap-home .tap-more-link:nth-child(n+6) { grid-column: span 1; }
   .tap-home .tap-category-top { top: 17px; left: 17px; }
   .tap-home .tap-category-bottom { left: 17px; right: 17px; bottom: 17px; }
-  .tap-home .tap-category-bottom strong { font-size: clamp(1.35rem, 4vw, 1.9rem); }
-  .tap-home .tap-category-1 strong { font-size: 2.6rem; }
-  .tap-home .tap-more-link:first-child strong { font-size: 2.6rem; }
+  .tap-home .tap-category-bottom strong { font-size: 17px; line-height: 1.25; }
+  .tap-home .tap-category-1 strong { font-size: 20px; }
+  .tap-home .tap-more-link:first-child strong { font-size: 20px; }
   .tap-home .tap-category-bottom small { font-size: 11px; }
   .tap-home .tap-category-bottom svg { width: 17px; height: 17px; padding: 3px; }
   .tap-home .tap-featured-scroll { grid-auto-columns: minmax(260px, 42vw); }
@@ -228,7 +229,7 @@ html.dark .tap-home .tap-place-card { background: linear-gradient(145deg,#23343e
   .tap-home .tap-more-grid { grid-template-rows: 220px repeat(3, 164px); }
   .tap-home .tap-category-bottom { padding: 10px; }
   .tap-home .tap-category-bottom strong { font-size: 17px; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; }
-  .tap-home .tap-category-1 strong, .tap-home .tap-more-link:first-child strong { font-size: 22px; }
+  .tap-home .tap-category-1 strong, .tap-home .tap-more-link:first-child strong { font-size: 20px; }
   .tap-home .tap-category-bottom small { display: none; }
   .tap-home .tap-category-top { top: 10px; left: 10px; padding: 5px 8px; }
   .tap-home .tap-place-image { height: 165px; }
@@ -258,4 +259,12 @@ html.dark .tap-home .tap-place-card { background: linear-gradient(145deg,#23343e
 }
 @media (min-width: 360px) and (max-width: 760px) {
   .tap-home .tap-quiz-question-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* Keep glass-panel labels proportional to their cards at intermediate widths. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .tap-home .tap-category-bottom { padding: 12px; gap: 8px; }
+  .tap-home .tap-category-bottom strong { font-size: 16px; }
+  .tap-home .tap-category-1 strong, .tap-home .tap-more-link:first-child strong { font-size: 24px; }
+  .tap-home .tap-category-bottom svg { width: 16px; height: 16px; padding: 3px; }
 }
