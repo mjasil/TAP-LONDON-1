@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { ArrowUpRight, ChevronDown, MapPin, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 const navLinks = [
   { href: "/places",      label: "Places",       color: null },
@@ -30,36 +31,6 @@ const navLinks = [
   { href: "/transport",   label: "Transport",    color: null },
   { href: "/emergency",   label: "Emergency",    color: "emergency" },
   { href: "/muslim",      label: "Muslim Guide", color: "muslim" },
-];
-
-// Grouped view for the dropdown menu - same 23 links, organized into
-// labeled sections instead of one long flat list, which was causing
-// scroll/usability problems now that the category count has grown.
-const navGroups: { title: string; links: typeof navLinks }[] = [
-  {
-    title: "Explore",
-    links: navLinks.filter(l => ["/places", "/areas", "/hidden-gems", "/trending", "/guides"].includes(l.href)),
-  },
-  {
-    title: "Food & Nightlife",
-    links: navLinks.filter(l => ["/food", "/nightlife", "/muslim"].includes(l.href)),
-  },
-  {
-    title: "Stay & Shop",
-    links: navLinks.filter(l => ["/hotels", "/shopping", "/budget"].includes(l.href)),
-  },
-  {
-    title: "Culture & Things To Do",
-    links: navLinks.filter(l => ["/theatre", "/music", "/sports", "/parks", "/universities", "/daytrips", "/kids"].includes(l.href)),
-  },
-  {
-    title: "Plan Your Trip",
-    links: navLinks.filter(l => ["/trip-builder", "/saved", "/events", "/offers"].includes(l.href)),
-  },
-  {
-    title: "Practical",
-    links: navLinks.filter(l => ["/transport", "/emergency"].includes(l.href)),
-  },
 ];
 
 const LANGUAGES = [
@@ -89,182 +60,182 @@ function getWeatherEmoji(code: number) {
   return "🌤️";
 }
 
-function BridgeIcon() {
-  return (
-    <svg aria-hidden="true" className="h-8 w-8 text-gold" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="3" />
-      <path d="M9 31h30M14 31V17h6v14M28 31V17h6v14M18 17l6-5 6 5M12 24c6-5 18-5 24 0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const primaryLinks = navLinks.filter(link => ['/places', '/food', '/shopping', '/nightlife', '/hotels', '/kids'].includes(link.href));
+const moreGroups = [
+  { title: 'Discover more', paths: ['/areas', '/hidden-gems', '/trending', '/guides', '/parks', '/daytrips'] },
+  { title: 'Culture & events', paths: ['/theatre', '/music', '/sports', '/universities', '/events'] },
+  { title: 'Plan & essentials', paths: ['/trip-builder', '/saved', '/budget', '/offers', '/transport', '/emergency', '/muslim'] },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+  const [panel, setPanel] = useState<'menu' | 'search' | null>(null);
   const [dark, setDark] = useState(false);
   const [weather, setWeather] = useState<{ temp: number; code: number } | null>(null);
-  const [langOpen, setLangOpen] = useState(false);
   const [currentLang, setCurrentLang] = useState(LANGUAGES[0]);
-  const langRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem("taplon-dark");
-    const isDark = saved === "true";
+    setMounted(true);
+    const isDark = localStorage.getItem('taplon-dark') === 'true';
     setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
-
-  function toggleDark() {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("taplon-dark", String(next));
-  }
-
-  useEffect(() => {
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current_weather=true")
-      .then((r) => r.json())
-      .then((d) => setWeather({ temp: Math.round(d.current_weather.temperature), code: d.current_weather.weathercode }))
-      .catch(() => {});
+    document.documentElement.classList.toggle('dark', isDark);
+    const savedLang = LANGUAGES.find(lang => lang.code === localStorage.getItem('taplon-lang'));
+    if (savedLang) setCurrentLang(savedLang);
+    const controller = new AbortController();
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current_weather=true', { signal: controller.signal })
+      .then(response => response.json())
+      .then(data => {
+        if (Number.isFinite(data.current_weather?.temperature)) {
+          setWeather({ temp: Math.round(data.current_weather.temperature), code: data.current_weather.weathercode });
+        }
+      }).catch(() => {});
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
-    const saved = localStorage.getItem("taplon-lang");
-    if (saved) {
-      const found = LANGUAGES.find((l) => l.code === saved);
-      if (found) setCurrentLang(found);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (document.getElementById("gt-script")) return;
+    if (document.getElementById('gt-script')) return;
     (window as any).googleTranslateElementInit = () => {
-      new (window as any).google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+      new (window as any).google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
     };
-    const script = document.createElement("script");
-    script.id = "gt-script";
-    script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    const script = document.createElement('script');
+    script.id = 'gt-script';
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
     script.async = true;
     document.body.appendChild(script);
   }, []);
 
-  function selectLang(lang: typeof LANGUAGES[0]) {
+  useEffect(() => { setPanel(null); }, [pathname]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!panel || !mounted || !dialog) return;
+    const body = document.body;
+    const root = document.documentElement;
+    const y = window.scrollY;
+    const previous = { position: body.style.position, top: body.style.top, width: body.style.width, overflow: body.style.overflow, paddingRight: body.style.paddingRight };
+    const scrollBehavior = root.style.scrollBehavior;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.dataset.tapNavigationOpen = 'true';
+    Object.assign(body.style, { position: 'fixed', top: `-${y}px`, width: '100%', overflow: 'hidden', paddingRight: `${scrollbar}px` });
+    dialog.showModal();
+    const target = panel === 'search'
+      ? dialog.querySelector<HTMLInputElement>('input[name="q"]')
+      : dialog.querySelector<HTMLButtonElement>('[data-dialog-close]');
+    target?.focus({ preventScroll: true });
+    return () => {
+      dialog.close();
+      delete root.dataset.tapNavigationOpen;
+      Object.assign(body.style, previous);
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      root.style.scrollBehavior = scrollBehavior;
+      openerRef.current?.focus({ preventScroll: true });
+    };
+  }, [panel, mounted]);
+
+  function openPanel(next: 'menu' | 'search') {
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPanel(next);
+  }
+
+  function toggleDark() {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('taplon-dark', String(next));
+  }
+
+  function selectLang(code: string) {
+    const lang = LANGUAGES.find(item => item.code === code);
+    if (!lang || lang.code === currentLang.code) return;
     setCurrentLang(lang);
-    localStorage.setItem("taplon-lang", lang.code);
-    setLangOpen(false);
-    if (lang.code === "en") {
-      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + window.location.hostname;
-      window.location.reload();
-      return;
-    }
-    document.cookie = `googtrans=/en/${lang.googleCode}; path=/`;
-    document.cookie = `googtrans=/en/${lang.googleCode}; path=/; domain=${window.location.hostname}`;
+    localStorage.setItem('taplon-lang', lang.code);
+    const value = lang.code === 'en' ? '; expires=Thu, 01 Jan 1970 00:00:00 UTC' : `/en/${lang.googleCode}`;
+    document.cookie = `googtrans=${value}; path=/`;
+    document.cookie = `googtrans=${value}; path=/; domain=${window.location.hostname}`;
     window.location.reload();
   }
 
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false);
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
-  function getMobileClass(color: string | null, active: boolean) {
-    if (active) return "bg-navy text-white dark:bg-gold dark:text-navy";
-    if (color === "emergency") return "bg-red-50 text-red-600 border border-red-200 dark:bg-red-950/30 dark:border-red-800/40";
-    if (color === "muslim") return "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800/40";
-    if (color === "offers") return "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/30 dark:border-amber-800/40";
-    return "bg-white text-navy hover:bg-white/70 dark:bg-white/10 dark:text-cream dark:hover:bg-white/20";
-  }
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+  const linkLabel = (href: string, label: string) => href === '/food' ? 'Food & drink' : label;
 
   return (
     <>
-      <div id="google_translate_element" style={{ display: "none" }} />
-
-      <header className="tap-glass-nav sticky top-0 z-50 border-b border-white/35 bg-cream/95 shadow-sm backdrop-blur-sm dark:bg-[#0d0d1a]/97 dark:border-white/10" style={{ transform: "translateZ(0)", willChange: "transform" }}>
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          <Link href="/" className="group flex min-h-12 items-center gap-3" onClick={() => setOpen(false)}>
-            <img src="/logo.jpg" alt="TAP LONDON" style={{ height: "44px", width: "44px", borderRadius: "10px", objectFit: "cover" }} />
-            <span className="font-heading text-xl font-bold tracking-[0.08em] text-navy dark:text-cream">TAP LONDON</span>
+      <div id="google_translate_element" style={{ display: 'none' }} />
+      <header className="tap-navigation">
+        <nav className="tap-nav-bar" aria-label="Main navigation">
+          <Link href="/" className="tap-nav-brand" aria-label="TAP London home">
+            <img src="/logo.jpg" alt="" width="40" height="40" />
+            <span translate="no">TAP LONDON</span>
           </Link>
-
-          <div className="flex items-center gap-2">
-            {/* FIX: this used to be `{weather && (<div>...)}`, which means
-                the server renders NOTHING here (weather starts null), then
-                the client inserts a brand new DOM element once the weather
-                fetch resolves. That mismatch (missing element appearing
-                after hydration, not just different content in an existing
-                one) is what was producing the #423/#425/#418 hydration
-                errors on every single page load, confirmed via repeated
-                console captures. Now the container always renders in both
-                server and client output; only the inner text is
-                conditional, so the DOM shape matches from first paint. */}
-            <div className="flex items-center gap-1 rounded-full bg-white/80 dark:bg-white/10 border border-navy/10 dark:border-white/15 px-2.5 py-1 text-xs font-semibold text-navy dark:text-cream backdrop-blur" style={{ minWidth: weather ? undefined : "0px", opacity: weather ? 1 : 0, pointerEvents: weather ? "auto" : "none" }}>
-              <span style={{ fontSize: "0.8rem" }}>{weather ? getWeatherEmoji(weather.code) : "\u00A0"}</span>
-              <span>{weather ? `${weather.temp}°C` : "\u00A0"}</span>
-            </div>
-
-            <div ref={langRef} style={{ position: "relative" }}>
-              <button onClick={() => setLangOpen(!langOpen)} className="flex items-center gap-1 rounded-full bg-white/80 dark:bg-white/10 border border-navy/10 dark:border-white/15 px-2.5 py-1 text-xs font-semibold text-navy dark:text-cream backdrop-blur" style={{ minHeight: "30px" }}>
-                <span style={{ fontSize: "0.9rem" }}>{currentLang.flag}</span>
-                <span>{currentLang.label}</span>
-                <span style={{ fontSize: "0.5rem", opacity: 0.5 }}>{langOpen ? "▲" : "▼"}</span>
-              </button>
-              {langOpen && (
-                <div className="tap-glass-menu absolute right-0 top-[calc(100%+6px)] z-[9999] min-w-[160px] rounded-2xl border border-navy/10 dark:border-gold/20 bg-white dark:bg-[#1a1a2e] shadow-xl overflow-hidden" style={{ maxHeight: "280px", overflowY: "auto" }}>
-                  {LANGUAGES.map((lang) => (
-                    <button key={lang.code} onClick={() => selectLang(lang)} className={`flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm border-b border-navy/5 dark:border-white/5 hover:bg-gold/10 transition ${currentLang.code === lang.code ? "text-[#c9a84c] font-bold" : "text-navy dark:text-cream"}`}>
-                      <span style={{ fontSize: "1rem" }}>{lang.flag}</span>
-                      <span>{lang.full}</span>
-                      {currentLang.code === lang.code && <span className="ml-auto text-[#c9a84c]">✓</span>}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <button type="button" onClick={toggleDark} className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy dark:bg-gold text-white dark:text-navy shadow-sm" style={{ fontSize: "0.9rem" }} aria-label="Toggle dark mode">
-              {dark ? "☀️" : "🌙"}
-            </button>
-
-            <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/15 dark:border-white/15 bg-white dark:bg-white/10 text-navy dark:text-cream shadow-sm" onClick={() => setOpen((v) => !v)} aria-label={open ? "Close menu" : "Open menu"}>
-              {open ? <X size={18} /> : <Menu size={18} />}
-            </button>
+          <div className="tap-nav-actions">
+            <button type="button" className="tap-nav-icon" aria-label="Open search" aria-haspopup="dialog" aria-expanded={panel === 'search'} aria-controls="tap-navigation-dialog" onClick={() => openPanel('search')}><Search size={20} aria-hidden="true" /></button>
+            <button type="button" className="tap-nav-icon tap-nav-menu-button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={panel === 'menu'} aria-controls="tap-navigation-dialog" onClick={() => openPanel('menu')}><Menu size={21} aria-hidden="true" /></button>
           </div>
         </nav>
+        <nav className="tap-nav-sections" aria-label="London sections">
+          {primaryLinks.map(link => <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{linkLabel(link.href, link.label)}</Link>)}
+        </nav>
+      </header>
 
-        {open && (
-          <div className="tap-glass-menu border-t border-navy/10 dark:border-white/10 bg-cream dark:bg-[#0d0d1a] px-3 pb-4 pt-2">
-            <div className="mx-auto max-w-7xl">
-              {weather && (
-                <div className="flex items-center gap-2 px-2 py-1.5 text-[0.7rem] font-semibold text-navy/50 dark:text-cream/40">
-                  <span>{getWeatherEmoji(weather.code)}</span>
-                  <span>London {weather.temp}°C</span>
-                </div>
-              )}
-              {navGroups.map((group) => group.links.length > 0 && (
-                <div key={group.title} className="mb-2.5">
-                  <div className="px-2 pb-1 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-navy/40 dark:text-cream/35">
-                    {group.title}
+      {mounted && createPortal(
+        <dialog id="tap-navigation-dialog" ref={dialogRef} className="tap-nav-dialog" aria-labelledby="tap-navigation-title" aria-modal="true"
+          onCancel={event => { event.preventDefault(); setPanel(null); }} onClose={event => { if (!event.currentTarget.open) setPanel(null); }}
+          onKeyDown={event => {
+            if (event.key !== 'Tab') return;
+            const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), summary'))
+              .filter(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden');
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+          }}
+          onClick={event => { if (event.target === event.currentTarget) setPanel(null); }}>
+          <div className="tap-nav-panel">
+            <div className="tap-nav-panel-top">
+              <Link href="/" className="tap-nav-panel-brand" onClick={() => setPanel(null)} aria-label="TAP London home"><img src="/logo.jpg" alt="" width="40" height="40" /><span translate="no">TAP LONDON</span></Link>
+              <button type="button" className="tap-nav-icon" data-dialog-close aria-label={panel === 'search' ? 'Close search' : 'Close menu'} onClick={() => setPanel(null)}><X size={21} aria-hidden="true" /></button>
+            </div>
+            <div className="tap-nav-panel-body">
+              <p className="tap-nav-eyebrow">Your city guide</p>
+              <h2 id="tap-navigation-title">{panel === 'search' ? 'Find your London.' : 'Explore London.'}</h2>
+              <form action="/search" role="search" className="tap-nav-search" onSubmit={event => {
+                event.preventDefault();
+                const query = String(new FormData(event.currentTarget).get('q') || '').trim();
+                if (query.length < 2) return;
+                setPanel(null);
+                router.push(`/search?q=${encodeURIComponent(query)}`);
+              }}>
+                <Search size={18} aria-hidden="true" />
+                <input type="search" name="q" aria-label="Search London" placeholder="Places, food, hotels or areas" required minLength={2} maxLength={60} autoComplete="off" />
+                <button type="submit" aria-label="Search London listings"><ArrowUpRight size={20} aria-hidden="true" /></button>
+              </form>
+              {panel === 'search' && <p className="tap-nav-search-hint">Search by venue name or London area, or start with a section below.</p>}
+              <nav className="tap-nav-primary" aria-label="Browse London">
+                {primaryLinks.map(link => <Link key={link.href} href={link.href} onClick={() => setPanel(null)} aria-current={isActive(link.href) ? 'page' : undefined}><span>{linkLabel(link.href, link.label)}</span><ArrowUpRight size={17} aria-hidden="true" /></Link>)}
+              </nav>
+              {panel === 'menu' && <>
+                <nav className="tap-nav-more" aria-label="More London sections">
+                  {moreGroups.map(group => <details key={group.title}>
+                    <summary>{group.title}<ChevronDown size={18} aria-hidden="true" /></summary>
+                    <div className="tap-nav-more-links">{group.paths.map(href => navLinks.find(link => link.href === href)!).map(link => <Link key={link.href} href={link.href} onClick={() => setPanel(null)} aria-current={isActive(link.href) ? 'page' : undefined} data-kind={link.color || undefined}><span>{link.label}</span><ArrowUpRight size={16} aria-hidden="true" /></Link>)}</div>
+                  </details>)}
+                </nav>
+                <div className="tap-nav-preferences">
+                  <div className="tap-nav-weather"><MapPin size={16} aria-hidden="true" /><span>London{weather && <> · {getWeatherEmoji(weather.code)} {weather.temp}°C</>}</span></div>
+                  <div className="tap-nav-preference-row">
+                    <label className="tap-nav-language"><span>Language</span><select aria-label="Language" value={currentLang.code} onChange={event => selectLang(event.target.value)}>{LANGUAGES.map(lang => <option key={lang.code} value={lang.code}>{lang.full}</option>)}</select></label>
+                    <button type="button" className="tap-nav-theme" aria-label="Dark mode" aria-pressed={dark} onClick={toggleDark}>{dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}<span>{dark ? 'Light mode' : 'Dark mode'}</span></button>
                   </div>
-                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                    {group.links.map((link) => {
-                      const active = pathname === link.href;
-                      return (
-                        <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={`flex min-h-8 items-center justify-center rounded-lg px-2 text-center text-[0.78rem] font-semibold leading-tight transition ${getMobileClass(link.color, active)}`}>
-                          {link.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
                 </div>
-              ))}
+              </>}
             </div>
           </div>
-        )}
-      </header>
+        </dialog>, document.body)}
     </>
   );
 }
