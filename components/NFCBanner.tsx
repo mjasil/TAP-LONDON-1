@@ -44,7 +44,7 @@ export default function NFCBanner() {
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -80, opacity: 0 }}
-          className="fixed left-3 right-3 top-20 z-[60] mx-auto max-w-3xl rounded-lg border border-gold bg-navy p-4 text-white shadow-lift"
+          className="tap-nfc-welcome fixed left-3 right-3 top-20 z-[60] mx-auto max-w-3xl rounded-lg border border-gold bg-navy p-4 text-white shadow-lift"
           role="status"
         >
           <div className="flex items-center gap-3">

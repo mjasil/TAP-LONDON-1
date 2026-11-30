@@ -522,3 +522,123 @@ html.dark .tap-glass-badge { background: #25283b; color: #f4dfb9 !important; bor
   .tap-glass-nav, .tap-glass-menu, .tap-glass-badge, .near-me-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: #f9f7f2 !important; }
   html.dark header.tap-glass-nav, html.dark .tap-glass-menu, html.dark .tap-glass-badge, html.dark .near-me-panel { background: #171b2b !important; }
 }
+
+/* Compact navigation and an independent, accessible floating menu. */
+.tap-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+  pointer-events: none;
+  background: transparent;
+}
+html.dark header.tap-navigation { background: transparent !important; border: 0 !important; }
+.tap-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 768px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px 10px;
+  border: 1px solid rgba(26,26,46,.1);
+  border-radius: 22px;
+  background: rgba(249,247,242,.96);
+  color: #1a1a2e;
+  box-shadow: 0 6px 24px rgba(26,26,46,.08), inset 0 1px 0 #fff;
+  pointer-events: auto;
+}
+.tap-nav-brand, .tap-nav-panel-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; color: inherit; }
+.tap-nav-brand img, .tap-nav-panel-brand img { width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto; object-fit: cover; }
+.tap-nav-brand span, .tap-nav-panel-brand span { white-space: nowrap; font-size: 15px; font-weight: 700; letter-spacing: .08em; }
+.tap-nav-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.tap-nav-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; flex: 0 0 auto; border: 1px solid rgba(26,26,46,.12); border-radius: 50%; background: #fff; color: #1a1a2e; cursor: pointer; transition: background .15s, border-color .15s; }
+.tap-nav-icon:hover { background: #eee8db; border-color: #b09245; }
+.tap-nav-menu-button { background: #1a1a2e; color: #f9f7f2; }
+.tap-nav-menu-button:hover { background: #33334d; }
+.tap-nav-sections { display: none; }
+.tap-nav-dialog { position: fixed; inset: 12px 0 auto; width: min(600px, calc(100% - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); margin: 0 auto; padding: 0; border: 0; border-radius: 24px; background: transparent; color: #f9f7f2; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.28); color-scheme: dark; }
+.tap-nav-dialog::backdrop { background: rgba(14,17,29,.42); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.tap-nav-dialog[open] { animation: tap-nav-enter .16s ease-out; }
+.tap-nav-panel { display: flex; flex-direction: column; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); background: #1a1a2e; border: 1px solid rgba(201,168,76,.3); border-radius: 24px; overflow: hidden; }
+.tap-nav-panel-top { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid rgba(249,247,242,.14); }
+.tap-nav-panel .tap-nav-icon { background: rgba(249,247,242,.06); border-color: rgba(249,247,242,.25); color: #f9f7f2; }
+.tap-nav-panel .tap-nav-icon:hover { background: rgba(249,247,242,.16); }
+.tap-nav-panel-body { padding: 22px 24px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #968456 #1a1a2e; -webkit-overflow-scrolling: touch; }
+.tap-nav-panel .tap-nav-eyebrow { margin: 0 0 5px; color: #e1c779; font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.tap-nav-panel h2 { margin: 0 0 20px; font-family: Georgia, 'Times New Roman', serif; font-size: 32px; font-weight: 400; line-height: 1.15; letter-spacing: -.03em; color: #f9f7f2; }
+.tap-nav-search { display: flex; gap: 10px; align-items: center; min-height: 50px; margin-bottom: 20px; padding: 4px 5px 4px 14px; border: 1px solid rgba(249,247,242,.3); border-radius: 14px; background: rgba(249,247,242,.05); color: #e1c779; }
+.tap-nav-search:focus-within { border-color: #e1c779; }
+.tap-nav-search > svg { flex: 0 0 auto; }
+.tap-nav-search input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: #f9f7f2; font: inherit; font-size: 16px; }
+.tap-nav-search input::placeholder { color: #b9b8c4; opacity: 1; }
+.tap-nav-search button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 10px; background: #e1c779; color: #1a1a2e; cursor: pointer; }
+.tap-nav-panel .tap-nav-search-hint { margin: -6px 0 20px; color: #c6c5d0; font-size: 13px; line-height: 1.7; }
+.tap-nav-primary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+.tap-nav-primary a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 10px 14px; border: 1px solid rgba(249,247,242,.17); border-radius: 12px; background: rgba(249,247,242,.04); color: #f9f7f2; font-size: 14px; font-weight: 500; text-decoration: none; }
+.tap-nav-primary a svg { flex: 0 0 auto; color: #e1c779; }
+.tap-nav-primary a:hover, .tap-nav-primary a[aria-current] { background: #e1c779; color: #1a1a2e; border-color: #e1c779; }
+.tap-nav-primary a:hover svg, .tap-nav-primary a[aria-current] svg { color: #1a1a2e; }
+.tap-nav-more details { border-top: 1px solid rgba(249,247,242,.15); }
+.tap-nav-more details:last-child { border-bottom: 1px solid rgba(249,247,242,.15); }
+.tap-nav-more summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; list-style: none; font-size: 14px; font-weight: 500; cursor: pointer; }
+.tap-nav-more summary::-webkit-details-marker { display: none; }
+.tap-nav-more summary svg { color: #e1c779; transition: transform .15s; }
+.tap-nav-more details[open] summary svg { transform: rotate(180deg); }
+.tap-nav-more-links { padding: 0 0 10px; }
+.tap-nav-more-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: #d8d7e1; text-decoration: none; font-size: 14px; }
+.tap-nav-more-links a:hover, .tap-nav-more-links a[aria-current] { background: rgba(249,247,242,.1); color: #fff; }
+.tap-nav-more-links a[data-kind="emergency"] { color: #ffb9b6; }
+.tap-nav-preferences { margin-top: 20px; }
+.tap-nav-weather { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #c6c5d0; font-size: 13px; }
+.tap-nav-preference-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tap-nav-language { display: flex; align-items: center; gap: 10px; color: #c6c5d0; font-size: 12px; }
+.tap-nav-language select { min-height: 44px; max-width: 145px; padding: 8px 28px 8px 10px; border: 1px solid rgba(249,247,242,.2); border-radius: 10px; background: #25253b; color: #f9f7f2; font: inherit; font-size: 14px; cursor: pointer; }
+.tap-nav-theme { display: flex; min-height: 44px; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(249,247,242,.2); border-radius: 10px; color: #f9f7f2; background: transparent; font-size: 12px; cursor: pointer; }
+.tap-nav-theme svg { color: #e1c779; }
+.tap-nav-theme:hover { background: rgba(249,247,242,.1); }
+.tap-navigation :focus-visible, .tap-nav-dialog :focus-visible { outline: 2px solid #b09245; outline-offset: 4px; }
+.tap-nav-dialog :focus-visible { outline-color: #e1c779; }
+.tap-nav-dialog input:focus-visible { outline: none; }
+html.dark .tap-nav-bar { background: rgba(26,26,46,.97); color: #f9f7f2; border-color: rgba(201,168,76,.25); box-shadow: 0 6px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(249,247,242,.06); }
+html.dark .tap-nav-bar .tap-nav-icon { background: rgba(249,247,242,.06); color: #f9f7f2; border-color: rgba(249,247,242,.2); }
+html.dark .tap-nav-bar .tap-nav-menu-button { background: #e1c779; color: #1a1a2e; }
+html.dark .tap-nav-search input { background: transparent !important; color: #f9f7f2 !important; }
+html.dark .tap-nav-search input::placeholder { color: #b9b8c4 !important; }
+html.dark .tap-nav-panel .tap-nav-eyebrow { color: #e1c779 !important; }
+[data-tap-navigation-open="true"] .nova-btn, [data-tap-navigation-open="true"] .nova-popup { visibility: hidden !important; pointer-events: none !important; }
+@supports (backdrop-filter: blur(12px)) {
+  .tap-nav-bar { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+}
+@media (min-width: 1024px) {
+  .tap-nav-sections { display: flex; justify-content: center; gap: 4px; width: max-content; max-width: 100%; margin: 8px auto 0; padding: 2px 8px; border: 1px solid rgba(26,26,46,.08); border-radius: 30px; background: rgba(249,247,242,.96); box-shadow: 0 4px 14px rgba(26,26,46,.04); pointer-events: auto; }
+  .tap-nav-sections a { display: flex; min-height: 44px; align-items: center; padding: 8px 16px; border-radius: 24px; font-size: 12px; font-weight: 600; color: #494953; text-decoration: none; white-space: nowrap; }
+  .tap-nav-sections a:hover, .tap-nav-sections a[aria-current] { background: #1a1a2e; color: #f9f7f2; }
+  html.dark .tap-nav-sections { background: rgba(26,26,46,.97); border-color: rgba(201,168,76,.2); }
+  html.dark .tap-nav-sections a { color: #d8d7e1; }
+  html.dark .tap-nav-sections a:hover, html.dark .tap-nav-sections a[aria-current] { background: #e1c779; color: #1a1a2e; }
+}
+@media (max-width: 480px) {
+  .tap-nav-bar { min-height: 60px; padding: 6px; border-radius: 20px; gap: 8px; }
+  .tap-nav-brand { gap: 8px; }
+  .tap-nav-brand img { width: 36px; height: 36px; }
+  .tap-nav-brand span { font-size: 13px; letter-spacing: .06em; }
+  .tap-nav-panel-top { padding: 12px 16px; }
+  .tap-nav-panel-body { padding: 18px 16px max(20px, env(safe-area-inset-bottom)); }
+  .tap-nav-panel-brand span { font-size: 14px; }
+  .tap-nav-panel h2 { font-size: 30px; }
+  .tap-nav-primary a { padding: 10px 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-nav-dialog[open] { animation: none; }
+  .tap-nav-icon, .tap-nav-more summary svg { transition: none; }
+  .tap-nav-dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@keyframes tap-nav-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+/* Keep navigation labels inheriting their active/hover colours in both themes. */
+.tap-navigation span, .tap-nav-dialog span { color: inherit !important; }
+/* NFC welcomes sit below both header rows, including a device's safe area. */
+.tap-nfc-welcome { top: calc(max(10px, env(safe-area-inset-top)) + 82px); }
+@media (max-width: 480px) { .tap-nfc-welcome { top: calc(max(10px, env(safe-area-inset-top)) + 78px); } }
+@media (min-width: 1024px) { .tap-nfc-welcome { top: calc(max(10px, env(safe-area-inset-top)) + 140px); } }
