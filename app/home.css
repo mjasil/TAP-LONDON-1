@@ -201,3 +201,61 @@ html.dark .tap-home .tap-place-card { background: linear-gradient(145deg,#23343e
 @media (prefers-reduced-transparency: reduce) {
   .tap-home .tap-category-top, .tap-home .tap-category-bottom, .tap-home .tap-search form > div { -webkit-backdrop-filter: none; backdrop-filter: none; background: #25333b !important; }
 }
+
+/* A compact, readable content rhythm on phones; navigation is styled separately. */
+.tap-home .tap-hero h1 { font-size: clamp(3.4rem, 6.8vw, 6.75rem); font-weight: 600; }
+.tap-home .tap-hero h1 em { font-style: normal; font-weight: 600; }
+.tap-home .tap-plan h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+.tap-home h1, .tap-home h2 { line-height: 1.08; }
+@media (max-width: 760px) {
+  .tap-home .tap-hero { min-height: 0; align-items: center; }
+  .tap-home .tap-hero-inner { padding-block: 44px 36px; }
+  .tap-home .tap-hero h1 { font-size: clamp(2.15rem, 8.8vw, 3rem) !important; line-height: 1.12 !important; letter-spacing: -.04em !important; font-weight: 600; }
+  .tap-home .tap-hero h1 em { font-style: normal; font-weight: 600; }
+  .tap-home .tap-eyebrow-light { gap: 8px; font-size: 9px; letter-spacing: .13em; margin-bottom: 16px; }
+  .tap-home .tap-eyebrow-line { width: 20px; }
+  .tap-home .tap-hero-intro { margin: 18px 0 22px; font-size: 14px; line-height: 1.7; }
+  .tap-home .tap-search input { min-width: 0; width: 100%; padding: 13px 10px !important; }
+  .tap-home .tap-search button[type="submit"] { min-height: 44px; padding: 10px 16px !important; }
+  .tap-home .tap-hero-actions { gap: 14px; margin-top: 16px; }
+  .tap-home .tap-hero-actions > button { min-height: 44px; padding: 10px 15px !important; font-size: 13px !important; }
+  .tap-home .tap-hero-link { font-size: 13px; }
+  .tap-home .tap-section { padding-block: 40px; }
+  .tap-home .tap-section-heading { margin-bottom: 22px; gap: 12px; }
+  .tap-home .tap-section-heading > p { font-size: 14px; line-height: 1.7; }
+  .tap-home h2 { font-size: 24px !important; line-height: 1.28 !important; letter-spacing: -.025em; }
+  .tap-home .tap-category-grid { grid-template-rows: 220px repeat(2, 164px); }
+  .tap-home .tap-more-grid { grid-template-rows: 220px repeat(3, 164px); }
+  .tap-home .tap-category-bottom { padding: 10px; }
+  .tap-home .tap-category-bottom strong { font-size: 17px; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; }
+  .tap-home .tap-category-1 strong, .tap-home .tap-more-link:first-child strong { font-size: 22px; }
+  .tap-home .tap-category-bottom small { display: none; }
+  .tap-home .tap-category-top { top: 10px; left: 10px; padding: 5px 8px; }
+  .tap-home .tap-place-image { height: 165px; }
+  .tap-home .tap-place-content { padding: 16px; }
+  .tap-home .tap-place-name { font-size: 19px; line-height: 1.35; letter-spacing: -.02em; font-weight: 600; }
+  .tap-home .tap-place-foot { padding-top: 16px; }
+  .tap-home .tap-plan-image { min-height: 230px; }
+  .tap-home .tap-plan-image > span { left: 20px; bottom: 18px; font-size: 15px; font-style: normal; }
+  .tap-home .tap-plan-copy { padding: 32px 18px 36px; }
+  .tap-home .tap-plan-copy > p:not(.tap-eyebrow) { margin: 16px 0 20px; font-size: 14px; }
+  .tap-home .tap-button { min-height: 46px; padding: 12px 16px; }
+  .tap-home .tap-plan-secondary { margin-top: 18px; }
+  .tap-home .tap-quiz { padding-block: 36px; }
+  .tap-home .tap-nfc { padding-block: 30px; }
+  .tap-home .tap-nfc-inner { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; }
+  .tap-home .tap-nfc-inner > div { min-width: 0; }
+  .tap-home .tap-nfc h2 { font-size: 20px !important; }
+  .tap-home .tap-nfc .tap-text-link { margin-left: 0; grid-column: 2; justify-self: start; font-size: 13px; }
+  .tap-home .tap-quiz h2 { font-size: 22px !important; }
+}
+
+@media (max-width: 760px) {
+  .tap-home .tap-plan-layout { min-height: 0; }
+  .tap-home .tap-quiz-question { min-height: 48px; padding: 12px !important; }
+  .tap-home .tap-quiz-question > span:first-child { font-size: 18px !important; }
+  .tap-home .tap-quiz-question > span:last-child { font-size: 12px !important; line-height: 1.6; }
+}
+@media (min-width: 360px) and (max-width: 760px) {
+  .tap-home .tap-quiz-question-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

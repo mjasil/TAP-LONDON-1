@@ -91,7 +91,7 @@ export default function PlaceCard({ item, mode = "place" }: PlaceCardProps) {
       whileHover={{ y: -5 }}
       className="tap-glass-card group flex h-full flex-col overflow-hidden rounded-lg border border-navy/10 bg-white shadow-sm transition hover:border-gold hover:shadow-lift dark:border-gold/20 dark:bg-navy/80"
     >
-      <div className="relative h-[200px] overflow-hidden rounded-t-lg bg-navy">
+      <div className="tap-listing-image relative h-[200px] overflow-hidden rounded-t-lg bg-navy">
         {item.image && !imageFailed ? (
           <Image
             src={item.image}
@@ -169,7 +169,7 @@ export default function PlaceCard({ item, mode = "place" }: PlaceCardProps) {
 
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="tap-listing-body flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-center gap-2">
           {area && (
             <span className="inline-flex items-center gap-1 rounded-full bg-cream px-3 py-1 text-xs font-bold text-navy dark:bg-white/10 dark:text-cream">

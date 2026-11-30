@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import "./content-polish.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NFCBanner from "@/components/NFCBanner";
@@ -61,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <VisitTracker />
         <Navbar />
         <NFCBanner />
-        <main>{children}</main>
+        <main className="tap-page-content">{children}</main>
         <NovaAssistant />
         <PopupLoader />
         <Footer />

@@ -170,7 +170,7 @@ export default function DirectoryClient({
   }, [selectedTab, query, activeFilters]);
 
   return (
-    <div className="space-y-6">
+    <div className="tap-directory-controls space-y-4 sm:space-y-6">
       {/* Search + Tabs */}
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
         {showSearch ? (
@@ -191,7 +191,7 @@ export default function DirectoryClient({
         ) : (
           <div />
         )}
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="tap-filter-row flex gap-2 overflow-x-auto pb-1">
           {availableTabs.map((tab) => (
             <button
               key={tab}
@@ -211,7 +211,7 @@ export default function DirectoryClient({
 
       {/* Smart filter chips — works for every section */}
       {availableFilters.length > 0 && (
-        <div style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "4px" }}>
+        <div className="tap-filter-row" style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "4px" }}>
           {availableFilters.map((f) => (
             <button
               key={f.value}
@@ -233,7 +233,7 @@ export default function DirectoryClient({
 
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-navy/10 pb-4 dark:border-cream/15" aria-live="polite">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <p className="font-heading text-3xl font-bold leading-none text-navy dark:text-cream sm:text-4xl">
+          <p className="tap-result-count font-heading text-3xl font-bold leading-none text-navy dark:text-cream sm:text-4xl">
             {filtered.length.toLocaleString()}
           </p>
           <span className="text-sm font-bold text-ink/65 dark:text-cream/70">

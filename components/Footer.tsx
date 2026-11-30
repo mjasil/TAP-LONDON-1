@@ -13,7 +13,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-navy/10 bg-navy text-white">
+    <footer className="tap-site-footer border-t border-navy/10 bg-navy text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
           <p className="font-heading text-3xl font-bold tracking-[0.08em] text-gold">TAP LONDON</p>
@@ -39,7 +39,7 @@ export default function Footer() {
             <a href="https://www.instagram.com/taplondonofficial/" target="_blank" rel="noreferrer" className="transition hover:text-white">Instagram</a>
             <a href="https://www.threads.com/@taplondonofficial" target="_blank" rel="noreferrer" className="transition hover:text-white">Threads</a>
             <a href="https://www.tiktok.com/@taplondonofficial" target="_blank" rel="noreferrer" className="transition hover:text-white">TikTok</a>
-            <a href="mailto:taplondonofficial@gmail.com" className="transition hover:text-white">taplondonofficial@gmail.com</a>
+            <a href="mailto:taplondonofficial@gmail.com" className="transition hover:text-white">taplondonofficial@<wbr />gmail.com</a>
           </div>
         </div>
       </div>
