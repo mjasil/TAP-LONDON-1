@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import Photo from '@/components/Photo';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Compass, MapPin, Sparkles } from 'lucide-react';
 import SearchBar from '@/components/SearchBar';
@@ -52,7 +52,7 @@ export default function HomePageClient({ heroImage, featuredPlaces }: { heroImag
   return (
     <div className="tap-home">
       <section className="tap-hero" aria-labelledby="tap-hero-title">
-        <Image className="tap-hero-image" src={heroImage} alt="London skyline" fill priority unoptimized sizes="100vw" />
+        <Photo className="tap-hero-image" src={heroImage} alt="London skyline" fill priority unoptimized sizes="100vw" />
         <div className="tap-hero-shade" aria-hidden="true" />
         <div className="tap-container tap-hero-inner">
           <div className="tap-hero-copy">
@@ -88,7 +88,7 @@ export default function HomePageClient({ heroImage, featuredPlaces }: { heroImag
           <div className="tap-category-grid">
             {CATEGORIES.map((category, index) => (
               <Link href={category.href} key={category.id} className={`tap-category tap-category-${index + 1}`}>
-                <Image src={categoryImages[category.id] || category.image} alt="" fill sizes={index === 0 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 50vw, 28vw'} className="tap-category-image" />
+                <Photo src={categoryImages[category.id] || category.image} alt="" fill sizes={index === 0 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 50vw, 28vw'} className="tap-category-image" />
                 <span className="tap-category-tint" aria-hidden="true" />
                 <span className="tap-category-top">{String(index + 1).padStart(2, '0')} / {category.short}</span>
                 <span className="tap-category-bottom"><span><strong>{category.label}</strong><small>{category.caption}</small></span><ArrowUpRight aria-hidden="true" size={22} /></span>
@@ -107,7 +107,7 @@ export default function HomePageClient({ heroImage, featuredPlaces }: { heroImag
           <div className="tap-featured-scroll" aria-label="Featured London places">
             {featuredPlaces.map(place => (
               <Link href={`/places/${place.id}`} className="tap-place-card" key={place.id}>
-                <span className="tap-place-image"><Image src={place.image} alt={place.name} fill sizes="(max-width: 600px) 80vw, (max-width: 1000px) 42vw, 30vw" /></span>
+                <span className="tap-place-image"><Photo src={place.image} alt={place.name} fill sizes="(max-width: 600px) 80vw, (max-width: 1000px) 42vw, 30vw" /></span>
                 <span className="tap-place-content">
                   <span className="tap-place-area"><MapPin size={13} aria-hidden="true" />{place.area}</span>
                   <span className="tap-place-name">{place.name}</span>
@@ -123,7 +123,7 @@ export default function HomePageClient({ heroImage, featuredPlaces }: { heroImag
       <section className="tap-section tap-plan" aria-labelledby="tap-plan-title">
         <div className="tap-container tap-plan-layout">
           <div className="tap-plan-image">
-            <Image src={featuredPlaces.find(place => place.id === 'covent-garden')?.image || heroImage} alt="Covent Garden in London" fill sizes="(max-width: 760px) 100vw, 50vw" />
+            <Photo src={featuredPlaces.find(place => place.id === 'covent-garden')?.image || heroImage} alt="Covent Garden in London" fill sizes="(max-width: 760px) 100vw, 50vw" />
             <span>Make room for the unexpected.</span>
           </div>
           <div className="tap-plan-copy">
@@ -145,7 +145,7 @@ export default function HomePageClient({ heroImage, featuredPlaces }: { heroImag
           <div className="tap-more-grid">
             {MORE_LINKS.map((item, index) => (
               <Link href={item.href} key={item.id} className="tap-category tap-more-link">
-                <Image src={(item.id !== 'emergency' && categoryImages[item.id]) || item.image} alt="" fill sizes={index === 0 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 50vw, 28vw'} className="tap-category-image" />
+                <Photo src={(item.id !== 'emergency' && categoryImages[item.id]) || item.image} alt="" fill sizes={index === 0 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 50vw, 28vw'} className="tap-category-image" />
                 <span className="tap-category-tint" aria-hidden="true" />
                 <span className="tap-category-top">{String(index + 1).padStart(2, '0')} / {item.label}</span>
                 <span className="tap-category-bottom"><span><strong>{item.label}</strong><small>{item.detail}</small></span><ArrowUpRight aria-hidden="true" size={22} /></span>

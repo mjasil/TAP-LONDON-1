@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { fetchCollection } from '@/lib/firestore';
 import { availableCategories } from '@/lib/filterAvailability';
 import Link from 'next/link';
+import Photo from '@/components/Photo';
 
 const CATEGORIES = ['All', 'Hotels', '5-star', '4-star', 'Budget', 'Family', 'Spa', 'Luxury'];
 const AMENITY_FILTERS = ['Pool', 'Spa', 'Family Friendly', 'Restaurant', 'Gym'];
@@ -30,7 +31,7 @@ function HotelPhoto({ hotel, eager }: { hotel: any; eager: boolean }) {
     return <div role="img" aria-label={`Photo unavailable for ${hotel.name}`} style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#273441,#566775)', display: 'grid', placeItems: 'center', color: '#fff', fontSize: '0.8rem' }}>Photo unavailable</div>;
   }
 
-  return <img src={source} alt={hotel.imageIsIllustrative ? 'Illustrative hotel image' : hotel.name} loading={eager ? 'eager' : 'lazy'} decoding="async"
+  return <Photo fill unoptimized sizes="(max-width: 640px) 100vw, 33vw" src={source} alt={hotel.imageIsIllustrative ? 'Illustrative hotel image' : hotel.name} loading={eager ? 'eager' : 'lazy'}
     onError={() => source !== hotel.image && hotel.image ? setSource(hotel.image) : setFailed(true)}
     style={{ width: '100%', height: '100%', objectFit: 'cover' }} />;
 }
@@ -104,7 +105,7 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
             {filtered.slice(0, visibleCount).map((hotel, index) => (
               <div key={hotel.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)' }}>
-                <div style={{ position: 'relative', height: '180px' }}>
+                <div className="tap-hotel-photo" style={{ position: 'relative', height: '180px' }}>
                   <HotelPhoto hotel={hotel} eager={index < 3} />
                   {hotel.imageIsIllustrative && <span className="absolute bottom-10 left-2 rounded bg-navy/80 px-2 py-1 text-[10px] text-white">Illustrative photo</span>}
                   {hotel.imageCredit && <span className="absolute bottom-2 right-2 max-w-[90%] truncate rounded bg-navy/80 px-2 py-1 text-[10px] text-white" title={`Photo: ${hotel.imageCredit} · ${hotel.imageLicense || 'see details'}`}>Photo: {hotel.imageCredit}</span>}

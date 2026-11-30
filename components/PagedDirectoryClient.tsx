@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import DirectorySkeleton from './DirectorySkeleton';
 import PlaceCard, { type CardItem } from './PlaceCard';
 import { readSavedPlaces, toggleSavedPlace } from '@/lib/savedPlaces';
 import type { DirectoryPage } from '@/lib/directoryPage';
@@ -142,7 +143,7 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
 
       {query.trim().length === 1 && <p className="text-sm text-ink/60 dark:text-cream/60">Type one more letter to search.</p>}
       {error && <p role="alert" className="text-sm text-red-700">Listings could not be loaded. <button type="button" className="font-bold underline" onClick={() => setRetryCount(count => count + 1)}>Retry</button></p>}
-      {loading ? <p className="py-12 text-center text-sm text-ink/60 dark:text-cream/60">Loading results…</p> : error ? null : (
+      {loading ? <DirectorySkeleton /> : error ? null : (
         <>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {page.items.map(item => (

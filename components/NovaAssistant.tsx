@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { MessageCircle, X } from "lucide-react";
 
 interface Message {
   role: "user" | "assistant";
@@ -32,11 +33,14 @@ export default function NovaAssistant() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    const list = bottomRef.current?.parentElement;
+    if (open && list) list.scrollTo({ top: list.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [messages, open]);
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 300);
+    if (!open) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 160);
+    return () => clearTimeout(timer);
   }, [open]);
 
   async function sendMessage() {
@@ -65,14 +69,13 @@ export default function NovaAssistant() {
   return (
     <>
 
-      <button className="nova-btn" onClick={() => setOpen(v => !v)} aria-label="Open NOVA AI">
-        <img src="/ailogo.png" alt="NOVA" style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          onError={e => { (e.currentTarget as any).style.display="none"; (e.currentTarget.nextSibling as any).style.display="flex"; }} />
-        <div style={{ display: "none", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", fontSize: "1.5rem" }}>🗺️</div>
+      <button className="nova-btn" onClick={() => setOpen(v => !v)} aria-label={open ? 'Close NOVA AI' : 'Open NOVA AI'} aria-expanded={open} aria-controls="nova-panel" title="Ask NOVA about London">
+        {open ? <X size={20} aria-hidden="true" /> : <MessageCircle size={20} aria-hidden="true" />}
+        <span className="nova-launch-label">NOVA</span>
       </button>
 
       {open && (
-        <div className="nova-popup">
+        <div id="nova-panel" className="nova-popup" role="region" aria-label="NOVA London guide">
           {/* Header */}
           <div className="nova-header">
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -82,7 +85,7 @@ export default function NovaAssistant() {
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.66rem", color: "rgba(255,255,255,0.5)" }}>TAP LONDON AI Guide</div>
               </div>
             </div>
-            <button onClick={() => setOpen(false)} style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: "30px", height: "30px", borderRadius: "50%", cursor: "pointer", fontSize: "1rem" }}>✕</button>
+            <button aria-label="Close NOVA chat" className="nova-close" onClick={() => setOpen(false)} style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: "30px", height: "30px", borderRadius: "50%", cursor: "pointer", fontSize: "1rem" }}>✕</button>
           </div>
 
           {/* Messages */}
