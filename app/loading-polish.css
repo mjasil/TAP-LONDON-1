@@ -1,0 +1,75 @@
+/* First-visit welcome: no script means no blocking screen. */
+.tap-welcome { display: none; }
+html[data-tap-welcome] .tap-welcome { position: fixed; inset: 0; z-index: 20000; display: grid; place-items: center; padding: 24px; background: #1a1a2e; color: #f9f7f2; opacity: 1; transition: opacity .16s ease; }
+html[data-tap-welcome="leaving"] .tap-welcome { opacity: 0; pointer-events: none; }
+.tap-welcome-content { width: min(100%, 360px); text-align: center; font-family: var(--font-poppins), Arial, sans-serif; }
+.tap-welcome-route { display: block; margin: 0 auto 24px; color: #e1c779; }
+.tap-welcome-route path { stroke-dasharray: 160; animation: tap-route-draw 1.8s ease-in-out infinite; }
+.tap-welcome-brand { display: block; color: #e1c779; font-size: 12px; font-weight: 600; letter-spacing: .2em; }
+.tap-welcome h2 { margin: 18px 0 10px; font-size: 20px; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; }
+.tap-welcome p { margin: 0; color: #c8c7d0; font-size: 13px; line-height: 1.7; }
+.tap-welcome button { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; margin-top: 28px; padding: 10px 18px; border: 1px solid rgba(225,199,121,.5); border-radius: 24px; background: transparent; color: #e1c779; font-size: 12px; cursor: pointer; }
+.tap-welcome button:focus-visible { outline: 2px solid #e1c779; outline-offset: 4px; }
+html[data-tap-welcome] .nova-btn, html[data-tap-welcome] .nova-popup { visibility: hidden; }
+@keyframes tap-route-draw { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+
+/* Reserved image space and a quiet placeholder, also usable without JavaScript. */
+.tap-photo { object-fit: cover; }
+.tap-photo[data-photo-ready="true"] { animation: tap-photo-in .16s ease-out; }
+.tap-photo-placeholder, .tap-photo-fallback { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(120deg, #deddd7, #f0eee7, #deddd7); }
+.tap-photo-placeholder { animation: tap-photo-pulse 1.6s ease-in-out 6; }
+.tap-photo-fallback { color: #666573; font-family: var(--font-poppins), Arial, sans-serif; font-size: 12px; }
+html.dark .tap-photo-placeholder, html.dark .tap-photo-fallback { background: linear-gradient(120deg, #25263a, #34354b, #25263a); color: #c6c5d0; }
+.tap-page-content .tap-listing-image, .tap-page-content .tap-hotel-photo, .tap-page-content .tap-search-photo { aspect-ratio: 2 / 1; height: auto !important; flex-shrink: 0; }
+.tap-page-content .tap-home .tap-place-image { height: auto !important; aspect-ratio: 2 / 1; flex-shrink: 0; }
+@keyframes tap-photo-pulse { 50% { opacity: .6; } }
+@keyframes tap-photo-in { from { opacity: .7; } to { opacity: 1; } }
+
+/* One category label; useful details are quiet text rather than extra pills. */
+.tap-card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; color: #656571; font-size: 12px; line-height: 1.6; }
+.tap-card-meta > span { display: inline-flex; align-items: center; gap: 5px; }
+.tap-card-meta > span:last-child:not(:first-child) { font-weight: 600; }
+.tap-card-category { font-size: 10px; font-weight: 600; letter-spacing: .06em; }
+.tap-listing-body .tap-card-highlights, .tap-listing-body .tap-card-note { margin-top: 10px; font-size: 12px; line-height: 1.65; color: #656571; }
+.tap-listing-body .tap-card-offer { color: #876622; }
+html.dark .tap-card-meta, html.dark .tap-listing-body .tap-card-highlights, html.dark .tap-listing-body .tap-card-note { color: #c6c5d0 !important; }
+html.dark .tap-listing-body .tap-card-offer { color: #e1c779 !important; }
+
+/* NOVA stays available without the animated-looking flame artwork. */
+.nova-btn { width: auto; min-width: 44px; height: 44px; padding: 10px 14px; gap: 8px; bottom: 16px; right: 16px; border: 1px solid rgba(26,26,46,.2); background: #f9f7f2; color: #1a1a2e; box-shadow: 0 3px 14px rgba(26,26,46,.12); transition: background-color .15s; }
+.nova-btn:hover { transform: none; background: #eee9db; }
+.nova-launch-label { font-family: var(--font-poppins), Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+.nova-popup, .nova-popup * { font-family: var(--font-poppins), Arial, sans-serif !important; }
+.nova-popup { bottom: 72px; right: 12px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 96px); }
+.nova-popup .nova-close { width: 44px !important; height: 44px !important; flex: 0 0 auto; }
+.nova-popup .nova-input { font-size: 16px; min-height: 44px; }
+html.dark .nova-btn { background: #1a1a2e; color: #f9f7f2; border-color: rgba(225,199,121,.4); }
+html.dark .nova-launch-label { color: inherit; }
+@media (max-width: 640px) {
+  .nova-btn { width: 44px; padding: 10px; }
+  .nova-launch-label { display: none; }
+  .nova-popup { width: 360px; height: 68dvh; }
+  .tap-page-content h1 { font-size: clamp(1.5rem, 6.8vw, 1.75rem) !important; line-height: 1.25 !important; text-wrap: balance; }
+  .tap-page-content h2 { font-size: clamp(1.125rem, 5.3vw, 1.375rem) !important; }
+  .tap-page-content h3 { font-size: clamp(1rem, 4.3vw, 1.125rem) !important; }
+  .tap-page-content .tap-listing-body h2 { font-size: 18px !important; }
+  .tap-page-content .tap-home .tap-hero h1 { font-size: clamp(2rem, 8.2vw, 2.5rem) !important; }
+  .tap-page-content .tap-home h2 { font-size: 22px !important; }
+  .tap-page-content .tap-home .tap-nfc h2 { font-size: 20px !important; }
+  .tap-page-content .tap-home .tap-quiz h2 { font-size: 20px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-welcome, .tap-photo { transition: none !important; }
+  .tap-welcome-route path, .tap-photo-placeholder, .tap-photo[data-photo-ready="true"] { animation: none; }
+}
+.tap-directory-skeleton { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tap-skeleton-card { overflow: hidden; border: 1px solid rgba(26,26,46,.08); border-radius: 18px; background: #fff; }
+.tap-skeleton-photo { aspect-ratio: 2 / 1; background: #e9e7df; }
+.tap-skeleton-copy { display: grid; gap: 12px; padding: 18px; }
+.tap-skeleton-copy span { height: 10px; border-radius: 5px; background: #e9e7df; }
+.tap-skeleton-copy span:first-child { width: 65%; height: 16px; }
+.tap-skeleton-copy span:last-child { width: 80%; }
+html.dark .tap-skeleton-card { background: #1a1a2e; }
+html.dark .tap-skeleton-photo, html.dark .tap-skeleton-copy span { background: #303044; }
+@media (max-width: 1023px) { .tap-directory-skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tap-directory-skeleton { grid-template-columns: 1fr; } }

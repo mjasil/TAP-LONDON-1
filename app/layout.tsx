@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import "./content-polish.css";
+import "./loading-polish.css";
+import WelcomeLoader from "@/components/WelcomeLoader";
+import { welcomeBootstrap } from "@/lib/welcome";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NFCBanner from "@/components/NFCBanner";
@@ -58,7 +61,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en-GB" className={poppins.variable}>
+      <head><script id="tap-welcome-bootstrap" dangerouslySetInnerHTML={{ __html: welcomeBootstrap }} /></head>
       <body className="font-body antialiased">
+        <WelcomeLoader />
         <VisitTracker />
         <Navbar />
         <NFCBanner />

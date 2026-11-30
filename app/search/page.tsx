@@ -3,6 +3,8 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import Photo from '@/components/Photo';
+import DirectorySkeleton from '@/components/DirectorySkeleton';
 
 type Item = { id: string; name: string; category: string; area: string; description: string; image: string; imageCredit: string; imageLicense: string; imageIsIllustrative: boolean; href: string; section: string };
 type Page = { items: Item[]; total: number; nextCursor: string | null };
@@ -83,15 +85,15 @@ function Results() {
               <Link key={section} href={`/${section}`} className="rounded-full bg-white px-5 py-3 text-sm font-bold capitalize text-navy shadow-sm dark:bg-navy dark:text-cream">{section}</Link>)}
           </div>
         </div>}
-        {loading && <p role="status" className="py-12 text-center text-sm text-ink/70 dark:text-cream/70">Finding London listings…</p>}
+        {loading && <DirectorySkeleton />}
         {error && <p role="alert" className="py-6 text-sm text-red-700">Search could not be loaded. Please try again.</p>}
         {!loading && q.length >= 2 && !error && <>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {page.items.map((item, index) => <Link key={`${item.section}:${item.id}:${index}`} href={item.href}
               className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-cream/10 dark:bg-navy">
-              <div className="relative">
-                {item.image ? <img src={item.image} alt={item.imageIsIllustrative ? 'Illustrative London scene' : item.name} loading="lazy" decoding="async" className="h-44 w-full object-cover" />
-                  : <div className="flex h-44 items-center justify-center bg-navy/10 text-3xl" aria-hidden="true">📍</div>}
+              <div className="tap-search-photo relative">
+                {item.image ? <Photo fill unoptimized sizes="(max-width: 640px) 100vw, 33vw" src={item.image} alt={item.imageIsIllustrative ? 'Illustrative London scene' : item.name} loading="lazy" className="object-cover" />
+                  : <div className="absolute inset-0 flex items-center justify-center bg-navy/10 text-3xl" aria-hidden="true">📍</div>}
                 {item.imageIsIllustrative && <span className="absolute left-2 top-2 rounded bg-navy/75 px-2 py-1 text-[10px] text-white">Illustrative photo</span>}
                 {item.image && item.imageCredit && <span className="absolute bottom-2 right-2 max-w-[85%] truncate rounded bg-navy/75 px-2 py-1 text-[10px] text-white" title={`Photo: ${item.imageCredit} · ${item.imageLicense}`}>
                   Photo: {item.imageCredit}{item.imageLicense ? ` · ${item.imageLicense}` : ''}
