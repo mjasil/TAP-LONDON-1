@@ -638,3 +638,7 @@ html.dark .tap-nav-panel .tap-nav-eyebrow { color: #e1c779 !important; }
 @keyframes tap-nav-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 /* Keep navigation labels inheriting their active/hover colours in both themes. */
 .tap-navigation span, .tap-nav-dialog span { color: inherit !important; }
+/* NFC welcomes sit below both header rows, including a device's safe area. */
+.tap-nfc-welcome { top: calc(max(10px, env(safe-area-inset-top)) + 82px); }
+@media (max-width: 480px) { .tap-nfc-welcome { top: calc(max(10px, env(safe-area-inset-top)) + 78px); } }
+@media (min-width: 1024px) { .tap-nfc-welcome { top: calc(max(10px, env(safe-area-inset-top)) + 140px); } }
