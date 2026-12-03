@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { fetchCollection } from '@/lib/firestore';
@@ -101,7 +103,7 @@ export default function EventsPageClient({ initialItems }: { initialItems: any[]
         </div>
 
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.3)', fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+          <PageLoading compact />
         ) : filtered.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.4)', fontFamily: "'DM Sans', sans-serif" }}>
             <div style={{ fontSize: '2rem', marginBottom: '12px' }}>📅</div>

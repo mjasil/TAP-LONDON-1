@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -24,7 +26,7 @@ export default function EventDetailPage() {
     return () => { active = false; };
   }, [id]);
 
-  if (loading) return <main className="min-h-screen bg-cream px-5 py-24 text-center dark:bg-[#0d0d1a]">Loading event...</main>;
+  if (loading) return <PageLoading />;
   if (!event) return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-cream px-5 text-center dark:bg-[#0d0d1a]">
       <h1 className="font-heading text-3xl font-bold text-navy dark:text-cream">Event unavailable</h1>

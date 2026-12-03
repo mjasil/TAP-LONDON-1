@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -36,7 +38,7 @@ export default function SimpleListingDetail({ section }: { section: Section }) {
     return () => { mounted = false; };
   }, [section, id]);
 
-  if (loading) return <main className="min-h-screen bg-[#f9f7f2] px-5 py-24 text-center dark:bg-[#0d0d1a]">Loading...</main>;
+  if (loading) return <PageLoading />;
 
   if (!item) return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f9f7f2] dark:bg-[#0d0d1a]">

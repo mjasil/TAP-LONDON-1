@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useEffect, useState } from 'react';
 import DirectoryPhoto from '@/components/DirectoryPhoto';
 import PhotoCredit from '@/components/PhotoCredit';
@@ -46,7 +48,7 @@ export default function UniversitiesPage() {
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 20px 80px' }}>
         <label className="mb-6 block text-sm font-bold text-navy dark:text-cream">Browse education sites<select className="ml-3 rounded-xl border border-gold/30 bg-white p-3 text-navy dark:bg-navy dark:text-cream" value={category} onChange={e => { setCategory(e.target.value); setVisibleCount(24); }}>{['All', 'University', 'College'].map(cat => <option key={cat} value={cat}>{cat === 'University' ? 'University sites' : cat === 'College' ? 'College sites' : 'All sites'} ({items.filter(item => cat === 'All' || categoriesFor(item, 'universities').includes(cat)).length})</option>)}</select></label>
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.3)', fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+          <PageLoading compact />
          ) : loadFailed ? (
           <div style={{ textAlign: 'center', padding: '60px', fontFamily: "'DM Sans', sans-serif" }}>
             <div style={{ color: 'rgba(26,26,46,0.5)', marginBottom: '16px' }}>Couldn't load this right now. Please try again.</div>

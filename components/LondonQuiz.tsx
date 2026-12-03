@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fetchCollection } from '@/lib/firestore';
+import LoadingScene from '@/components/LoadingScene';
 
 type ResultItem = {
   id: string;
@@ -233,9 +234,7 @@ export default function LondonQuiz({ compact = false }: { compact?: boolean }) {
             </div>
 
             {loadingData ? (
-              <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(255,255,255,0.4)', fontFamily: "'DM Sans', sans-serif" }}>
-                Building your picks...
-              </div>
+              <LoadingScene section="trip-builder" compact message="Finding ideas for your London day." />
             ) : results.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(255,255,255,0.4)', fontFamily: "'DM Sans', sans-serif" }}>
                 Couldn't load picks right now — try again in a moment.

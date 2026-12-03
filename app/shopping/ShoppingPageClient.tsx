@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useState } from 'react';
 import DirectoryClient from '@/components/DirectoryClient';
 import { fetchCollection } from '@/lib/firestore';
@@ -32,7 +34,7 @@ export default function ShoppingPageClient({ initialItems }: { initialItems: any
           <p className="mt-5 text-lg leading-8 text-ink/70 dark:text-cream/70">Browse fashion, beauty, books, gifts and specialist shops, alongside London’s shopping streets and markets.</p>
         </div>
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.3)', fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+          <PageLoading compact />
         ) : loadFailed ? (
           <div className="py-14 text-center text-ink/70 dark:text-cream/70">Couldn't load shopping right now. <button onClick={load} className="font-bold text-gold">Retry</button></div>
         ) : (

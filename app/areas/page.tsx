@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { fetchCollection } from '@/lib/firestore';
@@ -116,7 +118,7 @@ export default function AreasPage() {
             </h2>
 
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.3)', fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+              <PageLoading compact />
             ) : loadFailed ? (
               <div role="alert" style={{ textAlign: 'center', padding: '60px', color: '#9b3b3b', fontFamily: "'DM Sans', sans-serif" }}>
                 Listings could not be loaded. <button onClick={() => handleSelectArea(selectedArea)} style={{ color: '#9b762a', textDecoration: 'underline' }}>Try again</button>

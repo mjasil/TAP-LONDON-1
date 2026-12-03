@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -122,5 +124,5 @@ function Results() {
 }
 
 export default function SearchPage() {
-  return <Suspense fallback={<main className="min-h-screen bg-[#f9f7f2] p-8 dark:bg-[#0d0d1a]">Loading search…</main>}><Results /></Suspense>;
+  return <Suspense fallback={<PageLoading section="search" />}><Results /></Suspense>;
 }

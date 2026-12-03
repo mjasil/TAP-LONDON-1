@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { fetchCollection } from '@/lib/firestore';
 import { addCalendarDays, londonToday, occursInWindow } from '@/lib/eventDates';
 import { isPublishedEvent } from '@/lib/verifiedEvent';
+import LoadingScene from '@/components/LoadingScene';
 
 const CATEGORIES = [
   { label: 'Food', icon: '🍽️', collection: 'food' },
@@ -456,12 +457,7 @@ export default function NearMe() {
           )}
 
           {/* Loading */}
-          {status === 'loading' && (
-            <div style={{ textAlign: 'center', padding: '48px 20px', fontFamily: "'DM Sans', sans-serif" }}>
-              <div style={{ fontSize: '3rem', marginBottom: '16px', animation: 'spin 1s linear infinite', display: 'inline-block' }}>🔍</div>
-              <div style={{ fontSize: '0.9rem', color: '#888' }}>Finding nearest places...</div>
-            </div>
-          )}
+          {status === 'loading' && <LoadingScene section={activeCategory} compact message="Finding places near you." />}
 
           {/* Error */}
           {status === 'error' && (
