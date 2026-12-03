@@ -127,7 +127,7 @@ const QUESTIONS: QuizOption[] = [
   },
 ];
 
-export default function LondonQuiz() {
+export default function LondonQuiz({ compact = false }: { compact?: boolean }) {
   const [selected, setSelected] = useState<QuizOption | null>(null);
   const [dataCache, setDataCache] = useState<Record<string, any[]>>({});
   const [loadingData, setLoadingData] = useState(false);
@@ -157,7 +157,7 @@ export default function LondonQuiz() {
   };
 
   return (
-    <div style={{ maxWidth: '760px', margin: '0 auto', width: '100%' }}>
+    <div className={compact ? 'tap-quiz-compact' : undefined} style={{ maxWidth: '760px', margin: '0 auto', width: '100%' }}>
       <AnimatePresence mode="wait">
         {!selected ? (
           <motion.div
@@ -167,7 +167,7 @@ export default function LondonQuiz() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
           >
-            <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+            {!compact && <div style={{ textAlign: 'center', marginBottom: '20px' }}>
               <p style={{
                 fontFamily: "'DM Sans', sans-serif", fontSize: '0.68rem', color: '#c9a84c',
                 fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase' as const, marginBottom: '8px'
@@ -176,7 +176,7 @@ export default function LondonQuiz() {
                 fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(1.5rem, 4vw, 2.2rem)',
                 fontWeight: 700, color: '#ffffff', margin: 0
               }}>What are you looking for today?</h2>
-            </div>
+            </div>}
 
             <div className="tap-quiz-question-grid" style={{
               display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px'
@@ -197,7 +197,7 @@ export default function LondonQuiz() {
                   }}
                   whileHover={{ background: 'rgba(201,168,76,0.15)', borderColor: 'rgba(201,168,76,0.4)' }}
                 >
-                  <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>{q.icon}</span>
+                  {!compact && <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>{q.icon}</span>}
                   <span style={{
                     fontFamily: "'DM Sans', sans-serif", fontSize: '0.85rem', fontWeight: 600, color: '#fff'
                   }}>{q.label}</span>
