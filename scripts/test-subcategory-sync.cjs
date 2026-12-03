@@ -34,5 +34,7 @@ vm.runInContext(source, context);
  assert(!writes.has(deleted), 'Deleted seed was restored');
  assert(writes.get(custom.id).directoryKeys.includes('c:tea chai'), 'Admin-created card was not indexed');
  assert(!('name' in writes.get(custom.id)), 'Admin-created text was rewritten');
+ await context.runSection('muslim');
+ assert([...writes.values()].filter(value => value.catalogueBatch === 'london-subcategories-2026-12' && value.category === 'Mosques').length >= 90, 'Original duplicate seeds blocked the Muslim supplement');
  console.log('Sync preserves editor fields, deletion tombstones and overlapping categories; admin-created cards are indexed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
