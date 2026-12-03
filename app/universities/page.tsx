@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import DirectoryPhoto from '@/components/DirectoryPhoto';
 import PhotoCredit from '@/components/PhotoCredit';
+import DirectionsLink from '@/components/DirectionsLink';
 import { categoriesFor } from '@/public/directory-categories';
 import { fetchCollection } from '@/lib/firestore';
 
@@ -66,6 +67,7 @@ export default function UniversitiesPage() {
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' as const }}>
                     {u.ranking && <span style={{ background: 'rgba(201,168,76,0.1)', color: '#c9a84c', borderRadius: '20px', padding: '3px 10px', fontSize: '0.66rem', fontWeight: 700, fontFamily: "'DM Sans', sans-serif" }}>{u.ranking}</span>}
                   </div>
+                  <DirectionsLink mapsUrl={u.mapsUrl} name={u.name} className="mt-4 w-full" />
                 </div>
               </div>
             ))}

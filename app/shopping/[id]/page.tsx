@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { fetchDocument } from "@/lib/firestore";
+import DirectionsLink from "@/components/DirectionsLink";
 
 export default function ShoppingDetailPage() {
   const params = useParams();
@@ -121,14 +122,10 @@ export default function ShoppingDetailPage() {
               <div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.68rem", color: "#888", textTransform: "uppercase" as const, letterSpacing: "1px", marginBottom: "2px" }}>Nearest Station</div>
               <div className="text-navy dark:text-[#f9f7f2]" style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.95rem", fontWeight: 700 }}>{item.nearestStation}</div>
             </div>
-            {item.mapsUrl && (
-              <a href={item.mapsUrl} target="_blank" rel="noreferrer"
-                style={{ marginLeft: "auto", background: "#1a1a2e", color: "#c9a84c", borderRadius: "10px", padding: "10px 16px", fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>
-                📍 Directions
-              </a>
-            )}
           </div>
         )}
+
+        <DirectionsLink mapsUrl={item.mapsUrl} name={item.name} className="mb-5 w-full" />
 
         {/* Info row */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "12px", marginBottom: "24px" }}>
