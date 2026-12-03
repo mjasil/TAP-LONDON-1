@@ -1,3 +1,4 @@
+import { savedDirectoryPage } from './savedDirectoryPage';
 import { parseFields } from './firestore';
 import { normaliseItem as normaliseShoppingItem } from '@/public/shopping-categories';
 
@@ -62,15 +63,28 @@ function queryFor(section: string, category: string, search: string, filter: str
   return common;
 }
 
+const queryCache = new Map<string, { expires: number; value: any }>();
+let liveRetryAt = 0;
 async function firestorePost(endpoint: string, body: object) {
+  const key = endpoint + JSON.stringify(body);
+  const cached = queryCache.get(key);
+  if (cached && cached.expires > Date.now()) return cached.value;
+  if (Date.now() < liveRetryAt) throw new Error('Live catalogue temporarily unavailable');
   const response = await fetch(`${ROOT}:${endpoint}`, {
     method: 'POST',
+    signal: AbortSignal.timeout(8000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     cache: 'no-store',
   });
-  if (!response.ok) throw new Error(`Firestore ${endpoint} failed (${response.status})`);
-  return response.json();
+  if (!response.ok) {
+    liveRetryAt = Date.now() + 60_000;
+    throw new Error(`Firestore ${endpoint} failed (${response.status})`);
+  }
+  const value = await response.json();
+  if (queryCache.size >= 256) queryCache.delete(queryCache.keys().next().value!);
+  queryCache.set(key, { expires: Date.now() + 60_000, value });
+  return value;
 }
 
 export async function fetchDirectoryPage(
@@ -82,6 +96,7 @@ export async function fetchDirectoryPage(
   if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > DIRECTORY_PAGE_SIZE) {
     throw new Error('Invalid directory page size');
   }
+  try {
   const base = queryFor(section, category, search, filter);
   const page = queryFor(section, category, search, filter, cursor);
   const [pageRows, countRows] = await Promise.all([
@@ -109,4 +124,7 @@ export async function fetchDirectoryPage(
     total: Number(countRows[0]?.result?.aggregateFields?.total?.integerValue || 0),
     nextCursor: docs.length > pageSize ? visible.at(-1)?.name.split('/').at(-1) || null : null,
   };
+  } catch {
+    return savedDirectoryPage(section, { category, search, filter, cursor, pageSize });
+  }
 }

@@ -1,0 +1,2 @@
+Saved public listing snapshot: 3 December 2026. Used when the live directory is unavailable. Refresh from approved live content and supplements when publishing catalogue changes. Preserve editor text and images, respect deleted IDs, and exclude internal operational fields. OpenStreetMap-derived facts: © OpenStreetMap contributors, ODbL 1.0. See /open-data/london-catalogue.json. Image credits and licences are included per card. Production dates are checked separately by the theatre page.
+Never include drafts or operational partner-agreement details in this public snapshot.

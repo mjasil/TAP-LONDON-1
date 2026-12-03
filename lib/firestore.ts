@@ -39,6 +39,19 @@ function applyImageFallback(item: any): any {
   return item;
 }
 
+
+const SAVED_COLLECTIONS = new Set(['places', 'food', 'shopping', 'nightlife', 'hotels', 'kids', 'muslim', 'hiddenGems', 'music', 'theatre', 'universities', 'trending', 'daytrips', 'guides', 'events', 'offers', 'sports']);
+async function loadSavedCollection(collection: string): Promise<any[] | null> {
+  if (!SAVED_COLLECTIONS.has(collection)) return null;
+  try {
+    const response = await fetch(`/catalogue/${encodeURIComponent(collection)}.json`, { cache: 'no-cache' });
+    if (!response.ok) return null;
+    const items = await response.json();
+    return items.map((item: any) => applyImageFallback(collection === 'shopping' ? normaliseShoppingItem(item) : item))
+      .sort((a: any, b: any) => (a.order ?? 999) - (b.order ?? 999));
+  } catch { return null; }
+}
+
 export async function fetchCollection(collection: string): Promise<any[] | null> {
   const cached = collectionCache.get(collection);
   if (cached && cached.expires > Date.now()) return cached.request;
@@ -62,7 +75,7 @@ async function loadCollection(collection: string): Promise<any[] | null> {
       if (pageToken) params.set('pageToken', pageToken);
       const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/${encodeURIComponent(collection)}?${params}`;
       const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) return null;
+      if (!res.ok) return loadSavedCollection(collection);
       const json = await res.json();
       documents.push(...(json.documents || []));
       pageToken = json.nextPageToken || '';
@@ -80,7 +93,7 @@ async function loadCollection(collection: string): Promise<any[] | null> {
     items.sort((a: any, b: any) => (a.order ?? 999) - (b.order ?? 999));
     return items;
   } catch {
-    return null;
+    return loadSavedCollection(collection);
   }
 }
 
@@ -115,7 +128,8 @@ async function loadDocument(collection: string, id: string, retries: number): Pr
           await new Promise(r => setTimeout(r, 300 * (attempt + 1)));
           continue;
         }
-        return null;
+        const saved = await loadSavedCollection(collection);
+        return saved?.find((item: any) => item.id === id) || null;
       }
       const doc = await res.json();
       if (!doc.fields) return null;
@@ -132,5 +146,6 @@ async function loadDocument(collection: string, id: string, retries: number): Pr
       return null;
     }
   }
-  return null;
+  const saved = await loadSavedCollection(collection);
+  return saved?.find((item: any) => item.id === id) || null;
 }
