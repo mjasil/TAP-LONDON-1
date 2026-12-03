@@ -77,6 +77,7 @@ async function loadCollection(collection: string): Promise<any[] | null> {
       const res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) return loadSavedCollection(collection);
       const json = await res.json();
+      if (json.error) return loadSavedCollection(collection);
       documents.push(...(json.documents || []));
       pageToken = json.nextPageToken || '';
     } while (pageToken && documents.length < 10000);
@@ -143,7 +144,8 @@ async function loadDocument(collection: string, id: string, retries: number): Pr
         await new Promise(r => setTimeout(r, 300 * (attempt + 1)));
         continue;
       }
-      return null;
+      const saved = await loadSavedCollection(collection);
+      return saved?.find((item: any) => item.id === id) || null;
     }
   }
   const saved = await loadSavedCollection(collection);

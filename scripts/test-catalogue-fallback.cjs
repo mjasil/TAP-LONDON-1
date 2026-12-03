@@ -46,6 +46,7 @@ function load(file, overrides = {}, cache = new Map()) {
  }});
  assert.equal((await client.fetchCollection('muslim')).length,211);
  await client.fetchCollection('muslim');assert.equal(clientCalls,2);
+ for (const section of ['shopping','hotels','theatre','universities','music','hiddenGems']) assert((await client.fetchCollection(section)).length > 0, section + ' saved client data');
  for(const filename of fs.readdirSync(path.join(root,'public/catalogue')).filter(x=>x.endsWith('.json'))){
   for(const item of require(path.join(root,'public/catalogue',filename))){
    assert(!('directoryKeys' in item) && !('partnerAgreementRef' in item));
