@@ -1,5 +1,7 @@
 "use client";
 
+import BackToExplore from '@/components/BackToExplore';
+
 import PageLoading from '@/components/PageLoading';
 
 import React, { useEffect, useState } from "react";
@@ -32,7 +34,7 @@ export default function MuslimDetailPage() {
   if (!item) return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "16px" }}>
       <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "2rem" }}>Not found</div>
-      <Link href="/muslim" style={{ color: "#c9a84c" }}>← Back to Muslim Guide</Link>
+      <BackToExplore fallback="/muslim" style={{ color: "#c9a84c" }}>← Back to Muslim Guide</BackToExplore>
     </div>
   );
 
@@ -41,7 +43,7 @@ export default function MuslimDetailPage() {
       <div style={{ position: "relative", height: "44vh", minHeight: "250px", overflow: "hidden", background: "#1a1a2e" }}>
         <img src={item.image} alt={item.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(26,26,46,0.9) 100%)" }} />
-        <Link href="/muslim" style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", borderRadius: "50px", padding: "7px 16px", fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none" }}>← Back</Link>
+        <BackToExplore fallback="/muslim" style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", borderRadius: "50px", padding: "7px 16px", fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none" }}>← Back</BackToExplore>
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "16px 20px 20px" }}>
           <div style={{ display: "inline-block", background: "rgba(122,201,160,0.25)", border: "1px solid rgba(122,201,160,0.5)", color: "#7ac9a0", borderRadius: "50px", padding: "3px 12px", fontSize: "0.7rem", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase" as const, marginBottom: "6px" }}>{item.category}</div>
           <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "clamp(1.7rem,5.5vw,2.8rem)", fontWeight: 700, color: "#fff", margin: "0 0 4px" }}>{item.name}</h1>
@@ -75,9 +77,9 @@ export default function MuslimDetailPage() {
             📍 Get Directions on Google Maps
           </a>
         )}
-        <Link href="/muslim" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", background: "transparent", color: "#1a1a2e", padding: "13px", borderRadius: "50px", border: "2px solid #1a1a2e", fontFamily: "'DM Sans',sans-serif", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", boxSizing: "border-box" as const }}>
+        <BackToExplore fallback="/muslim" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", background: "transparent", color: "#1a1a2e", padding: "13px", borderRadius: "50px", border: "2px solid #1a1a2e", fontFamily: "'DM Sans',sans-serif", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", boxSizing: "border-box" as const }}>
           ← Back to Muslim Guide
-        </Link>
+        </BackToExplore>
       </div>
     </main>
   );

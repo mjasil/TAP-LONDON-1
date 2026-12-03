@@ -1,6 +1,6 @@
 'use client';
 
-import PageLoading from '@/components/PageLoading';
+import TripProgress from '@/components/TripProgress';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -98,6 +98,7 @@ const FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Cormo
 
 export default function TripBuilderPage() {
   const [step, setStep] = useState<'form' | 'loading' | 'result' | 'error'>('form');
+  const [tripPhase,setTripPhase]=useState(0);
   const [days, setDays] = useState(3);
   const [minDate, setMinDate] = useState('');
   const [startDate, setStartDate] = useState('');
@@ -162,6 +163,7 @@ export default function TripBuilderPage() {
   };
 
   const generate = async () => {
+    setTripPhase(0);
     setStep('loading');
 
     try {
@@ -189,6 +191,9 @@ export default function TripBuilderPage() {
         setStep('error');
         return;
       }
+
+      setTripPhase(1);
+      await new Promise<void>(resolve => setTimeout(resolve,0));
 
       // Reserve at most 60% of the total budget for accommodation. A hotel
       // whose published upper nightly price exceeds that cap is not a safe
@@ -272,6 +277,8 @@ export default function TripBuilderPage() {
         plan.push({ day: d, items: dayItems });
       }
 
+      setTripPhase(2);
+      await new Promise<void>(resolve => setTimeout(resolve,0));
       setItinerary(plan);
       setSaved(false);
       setStep('result');
@@ -384,7 +391,7 @@ export default function TripBuilderPage() {
           </div>
         )}
 
-        {step === 'loading' && <PageLoading section="trip-builder" message={`Putting your ${days}-day London trip together.`} />}
+        {step === 'loading' && <TripProgress phase={tripPhase} days={days} />}
 
         {step === 'error' && (
           <div style={{ textAlign: 'center', padding: '80px 20px', fontFamily: "'DM Sans', sans-serif" }}>

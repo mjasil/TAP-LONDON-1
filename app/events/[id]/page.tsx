@@ -1,5 +1,7 @@
 'use client';
 
+import BackToExplore from '@/components/BackToExplore';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -31,7 +33,7 @@ export default function EventDetailPage() {
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-cream px-5 text-center dark:bg-[#0d0d1a]">
       <h1 className="font-heading text-3xl font-bold text-navy dark:text-cream">Event unavailable</h1>
       <p className="text-ink/70 dark:text-cream/70">This event may have ended or its details have not been verified recently.</p>
-      <Link href="/events" className="font-bold text-gold">← Back to What’s On</Link>
+      <BackToExplore fallback="/events" className="font-bold text-gold">← Back to What’s On</BackToExplore>
     </main>
   );
 
@@ -51,7 +53,7 @@ export default function EventDetailPage() {
       <div className="relative mx-auto h-[40vh] min-h-[260px] max-h-[480px] max-w-[1400px] overflow-hidden bg-navy">
         {event.image && event.imageRightsConfirmed === true && <img src={event.image} alt={event.name} className="h-full w-full object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-navy/95 to-transparent" />
-        <Link href="/events" className="absolute left-4 top-4 rounded-full border border-white/30 bg-navy/50 px-4 py-2 text-sm font-semibold text-white">← Back</Link>
+        <BackToExplore fallback="/events" className="absolute left-4 top-4 rounded-full border border-white/30 bg-navy/50 px-4 py-2 text-sm font-semibold text-white">← Back</BackToExplore>
         <div className="absolute bottom-0 p-5">
           <p className="mb-2 text-xs font-bold uppercase tracking-widest text-gold">{event.category}</p>
           <h1 className="font-heading text-3xl font-bold text-white sm:text-5xl">{event.name}</h1>
@@ -76,7 +78,7 @@ export default function EventDetailPage() {
         {safeExternalUrl(event.sourceUrl) && <a href={safeExternalUrl(event.sourceUrl)!} target="_blank" rel="noopener noreferrer" className="mb-3 block rounded-full bg-gold px-5 py-3 text-center font-bold text-navy">Check organiser information ↗</a>}
         {safeExternalUrl(event.ticketUrl) && <a href={safeExternalUrl(event.ticketUrl)!} target="_blank" rel="noopener noreferrer" className="mb-3 block rounded-full bg-gold px-5 py-3 text-center font-bold text-navy">Tickets ↗</a>}
         {safeExternalUrl(event.mapsUrl) && <a href={safeExternalUrl(event.mapsUrl)!} target="_blank" rel="noopener noreferrer" className="mb-3 block rounded-full bg-navy px-5 py-3 text-center font-bold text-gold">📍 Directions</a>}
-        <Link href="/events" className="block rounded-full border-2 border-navy px-5 py-3 text-center font-semibold text-navy dark:border-white dark:text-white">← Back to What’s On</Link>
+        <BackToExplore fallback="/events" className="block rounded-full border-2 border-navy px-5 py-3 text-center font-semibold text-navy dark:border-white dark:text-white">← Back to What’s On</BackToExplore>
       </div>
     </main>
   );

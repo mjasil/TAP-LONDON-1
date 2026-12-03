@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -14,8 +17,8 @@ const CATEGORIES = ['All', 'Live Music', 'Concert Hall'];
 export default function MusicPage() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [visibleCount, setVisibleCount] = useState(24);
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [visibleCount, setVisibleCount] = useBrowseState("visibleCount", 24);
+  const [activeCategory, setActiveCategory] = useBrowseState("activeCategory", 'All');
 
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -63,7 +66,7 @@ export default function MusicPage() {
             <button onClick={load} style={{ background: '#1a1a2e', color: '#c9a84c', border: 'none', borderRadius: '10px', padding: '12px 24px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}>Retry</button>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
             {filtered.slice(0, visibleCount).map(venue => (
               <div key={venue.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)' }}>
                 <div style={{ position: 'relative', height: '160px' }}>
@@ -82,7 +85,7 @@ export default function MusicPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </AnimatedResults>
         )}
         {!loading && filtered.length > 24 && <div className="mt-6 text-center"><p className="mb-3 text-sm text-ink/60 dark:text-cream/60">Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} results</p>{visibleCount < filtered.length && <button className="min-h-11 rounded-full bg-navy px-6 text-sm font-bold text-gold dark:border dark:border-gold/30" onClick={() => setVisibleCount(n => n + 24)}>Show more results</button>}</div>}
       </div>

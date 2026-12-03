@@ -1,0 +1,39 @@
+.tap-result-item { min-width: 0; height: 100%; animation: tap-result-enter .22s ease-out; }
+.tap-result-item > * { height: 100%; }
+.tap-results-updating { opacity: .4; pointer-events: none; }
+.tap-save-place { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 6px 2px; color: #856420; font-size: .8125rem; font-weight: 600; background: none; border: 0; cursor: pointer; }
+html.dark .tap-save-place { color: #e1c779; }
+.tap-save-heart { flex-shrink: 0; }
+.tap-save-heart-pulse { animation: tap-heart-save .35s ease-out; }
+.tap-save-place:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.tap-save-feedback-region { position: fixed; left: 16px; bottom: max(16px,env(safe-area-inset-bottom)); z-index: 9000; max-width: min(360px,calc(100vw - 92px)); pointer-events: none; }
+.tap-save-feedback { display: flex; align-items: start; gap: 12px; padding: 16px; color: #f9f7f2; background: #1a1d2e; border: 1px solid #626073; border-radius: 12px; box-shadow: 0 8px 30px #0002; pointer-events: auto; animation: tap-save-message .18s ease-out; }
+.tap-save-feedback > svg { flex: none; margin-top: 3px; color: #e1c779; }
+.tap-save-feedback > div { min-width: 0; }
+.tap-save-feedback strong { display: block; font-size: .875rem; font-weight: 500; line-height: 1.5; }
+.tap-save-feedback span { display: block; margin-top: 4px; font-size: .8125rem; color: #d0d0d9; overflow-wrap: anywhere; }
+.tap-save-feedback a { display: inline-flex; align-items: center; min-height: 44px; color: #e1c779; font-size: .8125rem; text-decoration: underline; text-underline-offset: 4px; }
+.tap-save-feedback button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; background: none; border: 0; color: #fff; cursor: pointer; }
+.tap-save-feedback :is(a,button):focus-visible { outline: 2px solid #e1c779; outline-offset: 2px; }
+.tap-trip-progress { max-width: 820px; margin: 24px auto; }
+.tap-trip-progress ol { display: flex; flex-wrap: wrap; gap: 16px 24px; list-style: none; margin: 20px 0 0; padding: 0; }
+.tap-trip-progress li { display: flex; align-items: center; gap: 8px; color: #b7bac8; font-size: .875rem; line-height: 1.5; }
+.tap-trip-progress li > span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid #62667a; border-radius: 50%; font-size: .75rem; }
+.tap-trip-progress li[aria-current="step"], .tap-trip-progress li[data-complete="true"] { color: #e1c779; }
+.tap-trip-progress li[aria-current="step"] > span { border-color: #e1c779; background: #e1c77922; }
+/* Cached photos do not replay their entrance; the image is always visible without JS. */
+.tap-photo[data-photo-ready="true"] { animation: none; }
+.tap-photo[data-photo-ready="true"][data-photo-reveal="true"] { animation: tap-photo-reveal .28s ease-out; }
+@keyframes tap-photo-reveal { from { opacity: .35; } to { opacity: 1; } }
+@keyframes tap-heart-save { 40% { transform: scale(1.25); } 75% { transform: scale(.95); } }
+@keyframes tap-save-message { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes tap-result-enter { from { opacity: .65; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 640px) {
+  .tap-save-feedback-region { left: 12px; bottom: max(12px,env(safe-area-inset-bottom)); }
+  .tap-save-feedback { padding: 12px; gap: 8px; }
+  .tap-trip-progress ol { flex-direction: column; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-page-content .group:hover .tap-photo { transform: none !important; transition: none !important; }
+  .tap-result-item,.tap-save-heart-pulse,.tap-save-feedback,.tap-photo[data-photo-ready="true"][data-photo-reveal="true"] { animation: none !important; }
+}

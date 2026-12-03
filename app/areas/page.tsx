@@ -1,8 +1,12 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
-import { useRef, useState } from 'react';
+import { useEffect,useRef, useState } from 'react';
+import { cachedBrowseResults,cacheBrowseResults } from '@/lib/browseMemory';
 import Link from 'next/link';
 import { fetchCollection } from '@/lib/firestore';
 
@@ -28,7 +32,7 @@ const CATEGORY_COLLECTIONS = [
 ];
 
 export default function AreasPage() {
-  const [selectedArea, setSelectedArea] = useState<string | null>(null);
+  const [selectedArea, setSelectedArea,areaReady] = useBrowseState<string | null>("selectedArea", null);
   const [results, setResults] = useState<Record<string, any[]>>({});
   const [loading, setLoading] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -40,6 +44,8 @@ export default function AreasPage() {
     setLoading(true);
     setLoadFailed(false);
     try {
+      const cached=cachedBrowseResults<Record<string,any[]>>('area:'+area);
+      if (cached) {setResults(cached);return;}
       const groups = await Promise.all(CATEGORY_COLLECTIONS.map(async c => {
         // Hidden gems is still a small collection. The larger directories use
         // indexed, bounded area-prefix queries instead of full downloads.
@@ -55,7 +61,9 @@ export default function AreasPage() {
           String(item.area || item.location || '').toLowerCase().includes(area.toLowerCase())).slice(0, 6)] as const;
       }));
       if (currentRequest !== requestId.current) return;
-      setResults(Object.fromEntries(groups.filter(([, items]) => items.length > 0)));
+      const results=Object.fromEntries(groups.filter(([, items]) => items.length > 0));
+      cacheBrowseResults('area:'+area,results);
+      setResults(results);
     } catch {
       if (currentRequest !== requestId.current) return;
       setLoadFailed(true);
@@ -64,6 +72,12 @@ export default function AreasPage() {
       if (currentRequest === requestId.current) setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (areaReady && selectedArea && !loading && Object.keys(results).length===0) void handleSelectArea(selectedArea);
+    // Restore once per selected area. Click handlers already load new selections.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[areaReady,selectedArea]);
 
   return (
     <main className="bg-[#f9f7f2] dark:bg-[#0d0d1a]" style={{ minHeight: '100vh' }}>
@@ -136,7 +150,7 @@ export default function AreasPage() {
                     </h3>
                     <Link href={cat.collection === 'hiddenGems' ? cat.hrefBase : `${cat.hrefBase}?search=${encodeURIComponent(selectedArea)}`} style={{ color: '#9b762a', fontWeight: 700, fontSize: '0.8rem' }}>See all →</Link>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '14px' }}>
+                  <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '14px' }}>
                     {results[cat.collection].map((item: any) => (
                       <Link key={item.id} href={`${cat.hrefBase}/${encodeURIComponent(item.id)}`} style={{ textDecoration: 'none' }}>
                         <div className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,0,0,0.06)', cursor: 'pointer' }}>
@@ -151,7 +165,7 @@ export default function AreasPage() {
                         </div>
                       </Link>
                     ))}
-                  </div>
+                  </AnimatedResults>
                 </div>
               ))
             )}

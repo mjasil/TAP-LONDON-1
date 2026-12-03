@@ -1,9 +1,13 @@
 "use client";
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import SavePlaceButton from '@/components/SavePlaceButton';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import { useEffect, useMemo, useState } from "react";
 import Link from 'next/link';
 import PlaceCard, { type CardItem } from "./PlaceCard";
-import { readSavedPlaces, toggleSavedPlace } from '@/lib/savedPlaces';
+import { readSavedPlaces } from '@/lib/savedPlaces';
 import { availableCategories, MIN_FILTER_RESULTS } from "@/lib/filterAvailability";
 import { isOpenAt } from "@/lib/openingHours";
 import { isFullyFree } from '@/lib/entryFee';
@@ -103,11 +107,11 @@ function getSmartFilters(mode: string): SmartFilter[] {
 export default function DirectoryClient({
   items, tabs, mode = "place", searchPlaceholder = "Search...", showSearch = true
 }: DirectoryClientProps) {
-  const [active, setActive] = useState('All');
-  const [query, setQuery] = useState("");
-  const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [active, setActive] = useBrowseState("active", 'All');
+  const [query, setQuery] = useBrowseState("query", "");
+  const [activeFilters, setActiveFilters] = useBrowseState<string[]>("activeFilters", []);
   const [savedKeys, setSavedKeys] = useState<string[]>([]);
-  const [visibleCount, setVisibleCount] = useState(24);
+  const [visibleCount, setVisibleCount] = useBrowseState("visibleCount", 24);
 
   useEffect(() => {
     const refresh = () => setSavedKeys(readSavedPlaces().map(p => p.key));
@@ -155,6 +159,7 @@ export default function DirectoryClient({
   });
 
   function toggleFilter(value: string) {
+    setVisibleCount(24);
     setActiveFilters(prev =>
       prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]
     );
@@ -166,9 +171,7 @@ export default function DirectoryClient({
     ));
   }, [baseItems, activeFilters, smartFilters]);
 
-  useEffect(() => {
-    setVisibleCount(24);
-  }, [selectedTab, query, activeFilters]);
+
 
   return (
     <div className="tap-directory-controls space-y-4 sm:space-y-6">
@@ -178,7 +181,7 @@ export default function DirectoryClient({
           <input
             type="text"
             value={query}
-            onChange={e => setQuery(e.target.value)}
+            onChange={e => {setQuery(e.target.value);setVisibleCount(24);}}
             placeholder={searchPlaceholder}
             style={{
               width: "100%", boxSizing: "border-box" as const,
@@ -194,7 +197,7 @@ export default function DirectoryClient({
         )}
         {mode === 'shopping' && <label className="grid gap-2 text-sm font-semibold text-navy dark:text-cream sm:hidden">
           Shop category
-          <select value={selectedTab} onChange={event => { setActive(event.target.value); setActiveFilters([]); }}
+          <select value={selectedTab} onChange={event => { setActive(event.target.value); setActiveFilters([]);setVisibleCount(24); }}
             className="min-h-11 w-full rounded-2xl border border-navy/15 bg-white px-4 py-3 text-base text-navy dark:border-cream/20 dark:bg-navy dark:text-cream">
             {availableTabs.map(tab => <option key={tab} value={tab}>{tab} ({(tab === 'All' ? items.length : items.filter(item => categoriesFor(item, 'shopping').includes(tab)).length).toLocaleString()})</option>)}
           </select>
@@ -205,7 +208,7 @@ export default function DirectoryClient({
               key={tab}
               type="button"
               aria-pressed={selectedTab === tab}
-              onClick={() => { setActive(tab); setActiveFilters([]); }}
+              onClick={() => { setActive(tab); setActiveFilters([]);setVisibleCount(24); }}
               className={`min-h-12 shrink-0 rounded-full px-5 text-sm font-bold transition ${
                 selectedTab === tab
                   ? "bg-navy text-white shadow-premium dark:bg-gold dark:text-navy"
@@ -250,7 +253,7 @@ export default function DirectoryClient({
           </span>
           {activeFilters.length > 0 && (
             <button
-              onClick={() => setActiveFilters([])}
+              onClick={() => {setActiveFilters([]);setVisibleCount(24);}}
               className="min-h-11 rounded-full px-3 text-xs font-bold text-gold hover:bg-gold/10"
             >
               ✕ Clear {activeFilters.length} filter{activeFilters.length > 1 ? 's' : ''}
@@ -260,24 +263,17 @@ export default function DirectoryClient({
         <Link href="/saved" className="inline-flex min-h-11 items-center text-sm font-bold text-gold">View saved places ({savedKeys.length}) →</Link>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <AnimatedResults className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.slice(0, visibleCount).map((item) => (
           <div key={item.id} className="relative flex flex-col">
             <PlaceCard item={item} mode={mode as any} />
             <div className="flex items-center justify-between gap-3 px-2 py-2 text-xs font-semibold">
-              <button type="button" onClick={() => {
-                const section = mode === 'place' ? 'places' : mode;
-                const hasDetail = ['places', 'food', 'shopping', 'kids', 'nightlife', 'muslim'].includes(section);
-                const href = hasDetail ? `/${section}/${encodeURIComponent(item.id)}` : `/${section}?search=${encodeURIComponent(item.name)}`;
-                toggleSavedPlace({ key: `${mode}:${item.id}`, name: item.name, area: item.area, href });
-              }} className="text-gold" aria-label={`${savedKeys.includes(`${mode}:${item.id}`) ? 'Remove' : 'Save'} ${item.name}`}>
-                {savedKeys.includes(`${mode}:${item.id}`) ? '♥ Saved' : '♡ Save place'}
-              </button>
+              <SavePlaceButton place={{key:`${mode}:${item.id}`,name:item.name,area:item.area,href: ['place','food','shopping','kids','nightlife','muslim'].includes(mode) ? `/${mode==='place' ? 'places' : mode}/${encodeURIComponent(item.id)}` : `/${mode}?search=${encodeURIComponent(item.name)}`}} />
               <a href={`mailto:taplondonofficial@gmail.com?subject=${encodeURIComponent(`Listing correction: ${item.name}`)}&body=${encodeURIComponent(`Please check this listing: ${item.name}\nSection: ${mode}\nListing ID: ${item.id}\nCorrection: `)}`} className="text-ink/50 dark:text-cream/60">Report wrong info</a>
             </div>
           </div>
         ))}
-      </div>
+      </AnimatedResults>
 
       {filtered.length > visibleCount && (
         <div className="flex flex-col items-center gap-2 py-4">

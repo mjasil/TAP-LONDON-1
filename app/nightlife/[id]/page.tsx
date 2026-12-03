@@ -1,5 +1,7 @@
 "use client";
 
+import BackToExplore from '@/components/BackToExplore';
+
 import PageLoading from '@/components/PageLoading';
 
 import React, { useEffect, useState } from "react";
@@ -36,7 +38,7 @@ export default function NightlifeDetailPage() {
   if (!item) return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "16px" }}>
       <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "2rem" }}>Not found</div>
-      <Link href="/nightlife" style={{ color: "#c9a84c" }}>← Back to Nightlife</Link>
+      <BackToExplore fallback="/nightlife" style={{ color: "#c9a84c" }}>← Back to Nightlife</BackToExplore>
     </div>
   );
 
@@ -60,7 +62,7 @@ export default function NightlifeDetailPage() {
         {item.imageIsIllustrative && item.image && (
           <span style={{ position: "absolute", top: "16px", right: "16px", color: "#fff", background: "rgba(26,26,46,0.85)", borderRadius: "20px", padding: "5px 11px", fontSize: "0.72rem" }}>Illustrative photo</span>
         )}
-        <Link href="/nightlife" style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", borderRadius: "50px", padding: "7px 16px", fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none" }}>← Back</Link>
+        <BackToExplore fallback="/nightlife" style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", borderRadius: "50px", padding: "7px 16px", fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none" }}>← Back</BackToExplore>
         {item.openLate && (
           <div style={{ position: "absolute", top: "16px", right: "16px", background: "rgba(122,201,160,0.95)", color: "#1a1a2e", padding: "4px 12px", borderRadius: "20px", fontFamily: "'DM Sans',sans-serif", fontSize: "0.68rem", fontWeight: 700 }}>🌙 OPEN LATE</div>
         )}
@@ -148,9 +150,9 @@ export default function NightlifeDetailPage() {
             📍 Get Directions on Google Maps
           </a>
         )}
-        <Link href="/nightlife" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", background: "transparent", color: "#1a1a2e", padding: "13px", borderRadius: "50px", border: "2px solid #1a1a2e", fontFamily: "'DM Sans',sans-serif", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", boxSizing: "border-box" as const }}>
+        <BackToExplore fallback="/nightlife" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", background: "transparent", color: "#1a1a2e", padding: "13px", borderRadius: "50px", border: "2px solid #1a1a2e", fontFamily: "'DM Sans',sans-serif", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", boxSizing: "border-box" as const }}>
           ← Back to Nightlife
-        </Link>
+        </BackToExplore>
       </div>
     </main>
   );

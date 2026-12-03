@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -44,9 +47,9 @@ function HotelPhoto({ hotel, eager }: { hotel: any; eager: boolean }) {
 export default function HotelsPageClient({ initialItems }: { initialItems: any[] }) {
   const [items, setItems] = useState<any[]>(initialItems);
   const [loading, setLoading] = useState(false);
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [search, setSearch] = useState('');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [activeCategory, setActiveCategory] = useBrowseState("activeCategory", 'All');
+  const [search, setSearch] = useBrowseState("search", '');
+  const [visibleCount, setVisibleCount] = useBrowseState("visibleCount", PAGE_SIZE);
 
   const [loadFailed, setLoadFailed] = useState(initialItems.length === 0);
 
@@ -106,7 +109,7 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
         ) : (
           <>
           <p style={{ color: '#777', fontSize: '0.8rem', marginBottom: '16px' }}>Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} hotels</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
             {filtered.slice(0, visibleCount).map((hotel, index) => (
               <div key={hotel.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)' }}>
                 <div className="tap-hotel-photo" style={{ position: 'relative', height: '180px' }}>
@@ -139,7 +142,7 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
                 </div>
               </div>
             ))}
-          </div>
+          </AnimatedResults>
           {visibleCount < filtered.length && <button onClick={() => setVisibleCount(count => count + PAGE_SIZE)} style={{ display: 'block', margin: '32px auto 0', padding: '12px 28px', borderRadius: '24px', background: '#1a1a2e', color: '#fff', border: 0, cursor: 'pointer', fontWeight: 700 }}>Load more hotels</button>}
           </>
         )}

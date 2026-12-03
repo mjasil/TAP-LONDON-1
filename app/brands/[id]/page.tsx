@@ -1,5 +1,7 @@
 "use client";
 
+import BackToExplore from '@/components/BackToExplore';
+
 import React, { useState } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -144,9 +146,9 @@ export default function BrandDetailPage({ params }: Props) {
       <div style={{ position: "relative", height: "44vh", minHeight: "250px", overflow: "hidden" }}>
         <img src={brand.photos[0]} alt={brand.name} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(26,26,46,0.9) 100%)" }} />
-        <Link href={`/shopping/${brand.parent}`} style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)", color: "#ffffff", borderRadius: "50px", padding: "7px 16px", fontFamily: "'DM Sans', sans-serif", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none" }}>
+        <BackToExplore fallback={`/shopping/${brand.parent}`} style={{ position: "absolute", top: "16px", left: "16px", background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)", color: "#ffffff", borderRadius: "50px", padding: "7px 16px", fontFamily: "'DM Sans', sans-serif", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none" }}>
           ← Back
-        </Link>
+        </BackToExplore>
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "16px 20px 20px" }}>
           <div style={{ display: "inline-block", background: "rgba(201,168,76,0.2)", border: "1px solid rgba(201,168,76,0.5)", color: "#c9a84c", borderRadius: "50px", padding: "3px 12px", fontSize: "0.7rem", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase" as const, marginBottom: "8px", fontFamily: "'DM Sans', sans-serif" }}>
             {brand.type}
@@ -219,9 +221,9 @@ export default function BrandDetailPage({ params }: Props) {
         <a href={brand.mapsUrl} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", background: "#1a1a2e", color: "#c9a84c", padding: "15px", borderRadius: "50px", fontFamily: "'DM Sans', sans-serif", fontSize: "0.95rem", fontWeight: 700, textDecoration: "none", marginBottom: "12px", boxSizing: "border-box" as const }}>
           📍 Get Directions on Google Maps
         </a>
-        <Link href={`/shopping/${brand.parent}`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", background: "transparent", padding: "13px", borderRadius: "50px", fontFamily: "'DM Sans', sans-serif", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", boxSizing: "border-box" as const, border: "2px solid" }} className="text-navy dark:text-[#f9f7f2] border-navy dark:border-[#f9f7f2]">
+        <BackToExplore fallback={`/shopping/${brand.parent}`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", background: "transparent", padding: "13px", borderRadius: "50px", fontFamily: "'DM Sans', sans-serif", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", boxSizing: "border-box" as const, border: "2px solid" }} className="text-navy dark:text-[#f9f7f2] border-navy dark:border-[#f9f7f2]">
           ← Back to {brand.area}
-        </Link>
+        </BackToExplore>
       </div>
     </main>
   );

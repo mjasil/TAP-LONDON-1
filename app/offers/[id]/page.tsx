@@ -1,5 +1,7 @@
 'use client';
 
+import BackToExplore from '@/components/BackToExplore';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -30,7 +32,7 @@ export default function OfferDetailPage() {
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-cream px-5 text-center dark:bg-[#0d0d1a]">
       <h1 className="font-heading text-3xl font-bold text-navy dark:text-cream">Offer unavailable</h1>
       <p className="text-ink/70 dark:text-cream/70">This offer may have expired or is not approved for publication.</p>
-      <Link href="/offers" className="font-bold text-gold">← Back to Offers</Link>
+      <BackToExplore fallback="/offers" className="font-bold text-gold">← Back to Offers</BackToExplore>
     </main>
   );
 
@@ -42,7 +44,7 @@ export default function OfferDetailPage() {
       <div className="relative mx-auto h-[38vh] min-h-[260px] max-h-[460px] max-w-[1400px] overflow-hidden bg-navy">
         {offer.image && offer.imageRightsConfirmed === true && <img src={offer.image} alt={offer.name} className="h-full w-full object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-navy/95 to-transparent" />
-        <Link href="/offers" className="absolute left-4 top-4 rounded-full border border-white/30 bg-navy/50 px-4 py-2 text-sm font-semibold text-white">← Back</Link>
+        <BackToExplore fallback="/offers" className="absolute left-4 top-4 rounded-full border border-white/30 bg-navy/50 px-4 py-2 text-sm font-semibold text-white">← Back</BackToExplore>
         <div className="absolute bottom-0 p-5">
           <p className="mb-2 text-xs font-bold uppercase tracking-widest text-gold">{offer.offerType}</p>
           <h1 className="font-heading text-3xl font-bold text-white sm:text-5xl">{offer.name}</h1>
@@ -66,7 +68,7 @@ export default function OfferDetailPage() {
         </section>
         {venueSection && offer.venueId && <Link href={`/${venueSection}/${encodeURIComponent(offer.venueId)}`} className="mb-3 block rounded-full border-2 border-navy px-5 py-3 text-center font-bold text-navy dark:border-cream dark:text-cream">View venue details →</Link>}
         <a href={safeExternalUrl(offer.sourceUrl)!} target="_blank" rel="noopener noreferrer" className="mb-3 block rounded-full bg-gold px-5 py-3 text-center font-bold text-navy">Check official terms ↗</a>
-        <Link href="/offers" className="block rounded-full border-2 border-navy px-5 py-3 text-center font-bold text-navy dark:border-cream dark:text-cream">← Back to Offers</Link>
+        <BackToExplore fallback="/offers" className="block rounded-full border-2 border-navy px-5 py-3 text-center font-bold text-navy dark:border-cream dark:text-cream">← Back to Offers</BackToExplore>
       </div>
     </main>
   );
