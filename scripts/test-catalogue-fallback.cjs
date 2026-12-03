@@ -13,7 +13,7 @@ function load(file, overrides = {}, cache = new Map()) {
  const source = ts.transpileModule(fs.readFileSync(full, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true, target: ts.ScriptTarget.ES2022 } }).outputText;
  const module = { exports: {} }; cache.set(full, module.exports);
  const context = vm.createContext({ module, exports: module.exports, Date, Map, Set, URL, URLSearchParams, AbortSignal, console,
-  fetch: overrides.fetch,
+  fetch: overrides.fetch, window: overrides.window,
   require: spec => spec.startsWith('@/') ? load(spec, overrides, cache) : spec.startsWith('.') ? load(path.resolve(path.dirname(full), spec), overrides, cache) : require(spec),
  });
  vm.runInContext(source, context); cache.set(full, module.exports);return module.exports;
@@ -39,7 +39,7 @@ function load(file, overrides = {}, cache = new Map()) {
  assert.equal((await api.fetchDirectoryPage('food',{category:'Tea & Chai'})).total,100);
  assert.equal(calls,initialCalls,'Unavailable database was hammered again');
  let clientCalls=0;
- const client=load(path.join(root,'lib/firestore.ts'),{fetch:async url=>{
+ const client=load(path.join(root,'lib/firestore.ts'),{window:{},fetch:async url=>{
   clientCalls++;
   if(url.startsWith('https:'))return {ok:false,status:429};
   assert(url.startsWith('/catalogue/'));return {ok:true,json:async()=>require(path.join(root,'public',url))};
@@ -47,6 +47,8 @@ function load(file, overrides = {}, cache = new Map()) {
  assert.equal((await client.fetchCollection('muslim')).length,211);
  await client.fetchCollection('muslim');assert.equal(clientCalls,2);
  for (const section of ['shopping','hotels','theatre','universities','music','hiddenGems']) assert((await client.fetchCollection(section)).length > 0, section + ' saved client data');
+ const server=load(path.join(root,'lib/firestore.ts'),{fetch:async()=>({ok:false,status:429})});
+ assert.equal((await server.fetchCollection('emergency')).length,15,'Server-rendered emergency directory must retain its saved contacts');
  for(const filename of fs.readdirSync(path.join(root,'public/catalogue')).filter(x=>x.endsWith('.json'))){
   for(const item of require(path.join(root,'public/catalogue',filename))){
    assert(!('directoryKeys' in item) && !('partnerAgreementRef' in item));
