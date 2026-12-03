@@ -1,11 +1,12 @@
 import { parseFields } from './firestore';
+import { normaliseItem as normaliseShoppingItem } from '@/public/shopping-categories';
 
 const PROJECT_ID = 'tap-london';
 const ROOT = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const REFERENCE_ROOT = `projects/${PROJECT_ID}/databases/(default)/documents`;
 const SECTIONS = new Set(['places', 'food', 'nightlife', 'kids', 'hotels', 'shopping']);
 const CARD_FIELDS = [
-  'name', 'category', 'section', 'area', 'location', 'description', 'image',
+  'name', 'category', 'section', 'shoppingCategory', 'area', 'location', 'description', 'image',
   'imageCredit', 'imageLicense', 'imageIsIllustrative', 'imagePosition', 'mapsUrl', 'openingHours',
   'entryFee', 'priceType', 'priceRange', 'cuisine', 'type', 'icon', 'halal',
   'verifiedHalal', 'mustTry', 'vibe', 'opinion', 'tags', 'nearestStation', 'phone',
@@ -104,7 +105,7 @@ export async function fetchDirectoryPage(
     items: visible.map((doc: any) => ({
       ...parseFields(doc.fields || {}),
       id: doc.name.split('/').at(-1),
-    })),
+    })).map((item: any) => section === 'shopping' ? normaliseShoppingItem(item) : item),
     total: Number(countRows[0]?.result?.aggregateFields?.total?.integerValue || 0),
     nextCursor: docs.length > pageSize ? visible.at(-1)?.name.split('/').at(-1) || null : null,
   };

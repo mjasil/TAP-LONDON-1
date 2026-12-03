@@ -1,3 +1,5 @@
+import { normaliseItem as normaliseShoppingItem } from '@/public/shopping-categories';
+
 const PROJECT_ID = 'tap-london';
 const CACHE_MS = 60_000;
 const collectionCache = new Map<string, { expires: number; request: Promise<any[] | null> }>();
@@ -72,7 +74,7 @@ async function loadCollection(collection: string): Promise<any[] | null> {
       const item = parseFields(doc.fields || {});
       const parts = doc.name.split('/');
       item.id = parts[parts.length - 1];
-      return applyImageFallback(item);
+      return applyImageFallback(collection === 'shopping' ? normaliseShoppingItem(item) : item);
     });
 
     items.sort((a: any, b: any) => (a.order ?? 999) - (b.order ?? 999));
@@ -121,7 +123,7 @@ async function loadDocument(collection: string, id: string, retries: number): Pr
       const item = parseFields(doc.fields);
       const parts = doc.name.split('/');
       item.id = parts[parts.length - 1];
-      return applyImageFallback(item);
+      return applyImageFallback(collection === 'shopping' ? normaliseShoppingItem(item) : item);
     } catch {
       if (attempt < retries) {
         await new Promise(r => setTimeout(r, 300 * (attempt + 1)));

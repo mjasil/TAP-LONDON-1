@@ -121,7 +121,10 @@ export default function DirectoryClient({
   const smartFilters = useMemo(() => mode === 'emergency' ? [] : getSmartFilters(mode), [mode]);
   const availableTabs = useMemo(() => {
     if (mode === 'emergency') return tabs;
-    const eligible = availableCategories(items, tabs, (item: any, category) =>
+    // A small shopping group still needs a tab: every shop must be reachable.
+    const eligible = mode === 'shopping' ? tabs.filter(category =>
+      category === 'All' || items.some(item => (item.category ?? item.section) === category)
+    ) : availableCategories(items, tabs, (item: any, category) =>
       (item.category ?? item.section ?? item.sport) === category
     );
     return tabs.includes('All') ? eligible : ['All', ...eligible];
@@ -172,7 +175,7 @@ export default function DirectoryClient({
   return (
     <div className="tap-directory-controls space-y-4 sm:space-y-6">
       {/* Search + Tabs */}
-      <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
+      <div className={`grid gap-4 ${mode === 'shopping' ? '' : 'lg:grid-cols-[1fr_auto] lg:items-center'}`}>
         {showSearch ? (
           <input
             type="text"
@@ -191,11 +194,19 @@ export default function DirectoryClient({
         ) : (
           <div />
         )}
-        <div className="tap-filter-row flex gap-2 overflow-x-auto pb-1">
+        {mode === 'shopping' && <label className="grid gap-2 text-sm font-semibold text-navy dark:text-cream sm:hidden">
+          Shop category
+          <select value={selectedTab} onChange={event => { setActive(event.target.value); setActiveFilters([]); }}
+            className="min-h-11 w-full rounded-2xl border border-navy/15 bg-white px-4 py-3 text-base text-navy dark:border-cream/20 dark:bg-navy dark:text-cream">
+            {availableTabs.map(tab => <option key={tab} value={tab}>{tab} ({(tab === 'All' ? items.length : items.filter(item => item.category === tab).length).toLocaleString()})</option>)}
+          </select>
+        </label>}
+        <div className={`tap-filter-row gap-2 pb-1 ${mode === 'shopping' ? 'hidden flex-wrap sm:flex' : 'flex overflow-x-auto'}`}>
           {availableTabs.map((tab) => (
             <button
               key={tab}
               type="button"
+              aria-pressed={selectedTab === tab}
               onClick={() => { setActive(tab); setActiveFilters([]); }}
               className={`min-h-12 shrink-0 rounded-full px-5 text-sm font-bold transition ${
                 selectedTab === tab
