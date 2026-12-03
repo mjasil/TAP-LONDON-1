@@ -5,6 +5,8 @@ import { fetchCollection } from '@/lib/firestore';
 import { availableCategories } from '@/lib/filterAvailability';
 import Link from 'next/link';
 import Photo from '@/components/Photo';
+import DirectionsLink from '@/components/DirectionsLink';
+import { safeExternalUrl } from '@/lib/nightlifeListing';
 import { categoriesFor } from '@/public/directory-categories';
 
 const CATEGORIES = ['All', 'Hotels', '5-star', '4-star', '3-star', 'Budget', 'Family', 'Spa', 'Boutique'];
@@ -126,7 +128,10 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
                       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.1rem', fontWeight: 700, color: '#c9a84c' }}>{hotel.priceRange}</div>
                       {hotel.nearestStation && <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.66rem', color: '#888' }}>🚇 {hotel.nearestStation}</div>}
                     </div>
-                    <a href={hotel.bookingUrl || hotel.mapsUrl} target="_blank" rel="noreferrer" style={{ background: '#1a1a2e', color: '#c9a84c', padding: '9px 18px', borderRadius: '8px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none' }}>{hotel.bookingUrl ? 'Book Now' : 'View location'}</a>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {safeExternalUrl(hotel.bookingUrl) && <a href={safeExternalUrl(hotel.bookingUrl)!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 grow items-center justify-center rounded-full bg-navy px-4 py-3 text-sm font-bold text-gold dark:bg-gold/15">Book Now</a>}
+                    <DirectionsLink mapsUrl={hotel.mapsUrl} name={hotel.name} className="grow" />
                   </div>
                   <Link href={`/hotels/${encodeURIComponent(hotel.id)}`} style={{ display: 'inline-block', marginTop: '12px', color: '#9b762a', fontFamily: "'DM Sans', sans-serif", fontSize: '0.78rem', fontWeight: 700 }}>View details →</Link>
                 </div>
