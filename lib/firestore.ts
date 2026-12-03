@@ -40,13 +40,19 @@ function applyImageFallback(item: any): any {
 }
 
 
-const SAVED_COLLECTIONS = new Set(['places', 'food', 'shopping', 'nightlife', 'hotels', 'kids', 'muslim', 'hiddenGems', 'music', 'theatre', 'universities', 'trending', 'daytrips', 'guides', 'events', 'offers', 'sports']);
+const SAVED_COLLECTIONS = new Set(['places', 'food', 'shopping', 'nightlife', 'hotels', 'kids', 'muslim', 'hiddenGems', 'music', 'theatre', 'universities', 'trending', 'daytrips', 'guides', 'events', 'offers', 'sports', 'emergency']);
 async function loadSavedCollection(collection: string): Promise<any[] | null> {
   if (!SAVED_COLLECTIONS.has(collection)) return null;
   try {
-    const response = await fetch(`/catalogue/${encodeURIComponent(collection)}.json`, { cache: 'no-cache' });
-    if (!response.ok) return null;
-    const items = await response.json();
+    let items: any[];
+    if (typeof window === 'undefined') {
+      const { savedCatalogue } = await import('./catalogueFallback');
+      items = savedCatalogue(collection);
+    } else {
+      const response = await fetch(`/catalogue/${encodeURIComponent(collection)}.json`, { cache: 'no-cache' });
+      if (!response.ok) return null;
+      items = await response.json();
+    }
     return items.map((item: any) => applyImageFallback(collection === 'shopping' ? normaliseShoppingItem(item) : item))
       .sort((a: any, b: any) => (a.order ?? 999) - (b.order ?? 999));
   } catch { return null; }

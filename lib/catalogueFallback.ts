@@ -17,5 +17,7 @@ import guides from '@/public/catalogue/guides.json';
 import offers from '@/public/catalogue/offers.json';
 import sports from '@/public/catalogue/sports.json';
 
-const catalogues: Record<string, any[]> = { nightlife, places, food, shopping, muslim, hiddenGems, hotels, kids, music, theatre, universities, trending, daytrips, events, guides, offers, sports };
+import emergency from '@/public/catalogue/emergency.json';
+
+const catalogues: Record<string, any[]> = { emergency, nightlife, places, food, shopping, muslim, hiddenGems, hotels, kids, music, theatre, universities, trending, daytrips, events, guides, offers, sports };
 export function savedCatalogue(section: string): any[] { return catalogues[section] || []; }

@@ -81,15 +81,16 @@ export default function TheatrePage() {
                 </div>
                 <div style={{ padding: '16px' }}>
                   <h3 className="text-navy dark:text-[#f9f7f2]" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', fontWeight: 700, margin: '0 0 6px' }}>{show.name}</h3>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.72rem', color: '#888', marginBottom: '8px' }}>🎭 {show.theatre} · 📍 {show.area}</p>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.72rem', color: '#888', marginBottom: '8px' }}>{show.theatre && <>🎭 {show.theatre} · </>}📍 {show.area}</p>
                   <p className="text-[#555] dark:text-[#bbb]" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.8rem', lineHeight: 1.6, marginBottom: '12px' }}>{show.description}</p>
                   <PhotoCredit item={show} />
                   {show.productionStartDate && <p className="mb-3 text-xs text-ink/70 dark:text-cream/70">Production run: {show.productionStartDate} – {show.productionEndDate || 'Check dates'}. Check individual performance times.</p>}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
                       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.1rem', fontWeight: 700, color: '#c9a84c' }}>{show.priceRange}</div>
-                      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.66rem', color: '#888' }}>⏱️ {show.runningTime}</div>
+                      {show.runningTime && <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.66rem', color: '#888' }}>⏱️ {show.runningTime}</div>}
                     </div>
+                    {!show.bookingUrl && show.websiteUrl && <a href={show.websiteUrl} target="_blank" rel="noreferrer" className="mr-3 text-sm font-bold text-gold underline">Venue website ↗</a>}
                     {show.bookingUrl && <a href={show.bookingUrl} target="_blank" rel="noreferrer" className="mr-3 text-sm font-bold text-gold underline">Official tickets ↗</a>}
                     <a href={show.mapsUrl} target="_blank" rel="noreferrer" style={{ background: '#1a1a2e', color: '#c9a84c', padding: '9px 18px', borderRadius: '8px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none' }}>Directions</a>
                   </div>
