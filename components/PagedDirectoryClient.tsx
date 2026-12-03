@@ -1,10 +1,15 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import DirectorySkeleton from './DirectorySkeleton';
+import PageLoading from './PageLoading';
+import SavePlaceButton from './SavePlaceButton';
+import { cachedBrowseResults,cacheBrowseResults } from '@/lib/browseMemory';
 import PlaceCard, { type CardItem } from './PlaceCard';
-import { readSavedPlaces, toggleSavedPlace } from '@/lib/savedPlaces';
+import { readSavedPlaces } from '@/lib/savedPlaces';
 import type { DirectoryPage } from '@/lib/directoryPage';
 
 type Props = {
@@ -28,10 +33,10 @@ async function loadPage(section: string, category: string, search: string, filte
 }
 
 export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceholder, initialPage, filters = [] }: Props) {
-  const [category, setCategory] = useState('All');
-  const [query, setQuery] = useState('');
+  const [category, setCategory,categoryReady] = useBrowseState("category", 'All');
+  const [query, setQuery,queryReady] = useBrowseState("query", '');
   const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [filter, setFilter] = useState('');
+  const [filter, setFilter,filterReady] = useBrowseState('filter','');
   const [page, setPage] = useState(initialPage);
   const [loading, setLoading] = useState(false);
   const [moreLoading, setMoreLoading] = useState(false);
@@ -59,11 +64,15 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
   }, [query]);
 
   useEffect(() => {
+    if (!categoryReady || !queryReady || !filterReady || query!==debouncedQuery) return;
     requestEpoch.current += 1;
     setMoreLoading(false);
     setMoreError(false);
+    const cached=retryCount===0 ? cachedBrowseResults<DirectoryPage>(currentKey) : null;
+    if (cached) { setPage(cached);setError(false);setLoading(false);return; }
     if (category === 'All' && !debouncedQuery && !filter) {
       setPage(initialPage);
+      cacheBrowseResults(currentKey,initialPage);
       setError(false);
       setLoading(false);
       return;
@@ -72,11 +81,11 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
     setLoading(true);
     setError(false);
     loadPage(section, category, debouncedQuery, filter, '', controller.signal)
-      .then(result => { if (!controller.signal.aborted) setPage(result); })
+      .then(result => { if (!controller.signal.aborted) { cacheBrowseResults(currentKey,result);setPage(result); } })
       .catch(() => { if (!controller.signal.aborted) setError(true); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [section, category, debouncedQuery, filter, initialPage, retryCount]);
+  }, [section, category, debouncedQuery, filter, initialPage, retryCount,categoryReady,queryReady,filterReady,query,currentKey]);
 
   async function showMore() {
     if (!page.nextCursor || moreLoading) return;
@@ -88,9 +97,10 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
     try {
       const result = await loadPage(section, category, debouncedQuery, filter, cursor);
       if (latestKey.current === key && requestEpoch.current === epoch) {
-        setPage(previous => previous.nextCursor === cursor
-          ? { ...result, items: [...previous.items, ...result.items] }
-          : previous);
+        setPage(previous => {
+          const next=previous.nextCursor===cursor ? {...result,items:[...previous.items,...result.items]} : previous;
+          cacheBrowseResults(key,next);return next;
+        });
       }
     } catch {
       if (latestKey.current === key && requestEpoch.current === epoch) setMoreError(true);
@@ -99,6 +109,7 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
     }
   }
 
+  const isUpdating=loading || query!==debouncedQuery;
   const activeSearch = debouncedQuery.trim().length >= 2;
 
   return (
@@ -143,31 +154,27 @@ export default function PagedDirectoryClient({ section, mode, tabs, searchPlaceh
 
       {query.trim().length === 1 && <p className="text-sm text-ink/60 dark:text-cream/60">Type one more letter to search.</p>}
       {error && <p role="alert" className="text-sm text-red-700">Listings could not be loaded. <button type="button" className="font-bold underline" onClick={() => setRetryCount(count => count + 1)}>Retry</button></p>}
-      {loading ? <DirectorySkeleton /> : error ? null : (
+      {error ? null : (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {isUpdating && <PageLoading section={section} compact />}
+          <AnimatedResults busy={isUpdating} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {page.items.map(item => (
               <div key={item.id} className="relative flex flex-col">
                 <PlaceCard item={item as CardItem} mode={mode as any} />
                 <div className="flex items-center justify-between gap-3 px-2 py-2 text-xs font-semibold">
-                  <button type="button" onClick={() => toggleSavedPlace({
-                    key: `${mode}:${item.id}`, name: item.name, area: item.area,
-                    href: `/${section}/${encodeURIComponent(item.id)}`,
-                  })} className="min-h-11 text-gold" aria-label={`${savedKeys.includes(`${mode}:${item.id}`) ? 'Remove' : 'Save'} ${item.name}`}>
-                    {savedKeys.includes(`${mode}:${item.id}`) ? '♥ Saved' : '♡ Save place'}
-                  </button>
+                  <SavePlaceButton place={{key:`${mode}:${item.id}`,name:item.name,area:item.area,href:`/${section}/${encodeURIComponent(item.id)}`}} />
                   <a href={`mailto:taplondonofficial@gmail.com?subject=${encodeURIComponent(`Listing correction: ${item.name}`)}&body=${encodeURIComponent(`Please check ${item.name} (${section}/${item.id}). Correction: `)}`}
                     className="text-ink/50 dark:text-cream/60">Report wrong info</a>
                 </div>
               </div>
             ))}
-          </div>
+          </AnimatedResults>
           {page.items.length === 0 && <p className="py-12 text-center text-sm text-ink/60 dark:text-cream/60">No results match this search. Try another name or area.</p>}
           {page.nextCursor && (
             <div className="flex flex-col items-center gap-2 py-4">
               {moreError && <p role="alert" className="text-sm text-red-700">Could not load more results. Please try again.</p>}
               <p className="text-sm text-ink/60 dark:text-cream/60">Showing {page.items.length.toLocaleString()} of {page.total.toLocaleString()} places</p>
-              <button type="button" disabled={moreLoading} onClick={showMore}
+              <button type="button" disabled={moreLoading || isUpdating} onClick={showMore}
                 className="min-h-12 rounded-full bg-navy px-7 text-sm font-bold text-white disabled:opacity-50 dark:bg-gold dark:text-navy">
                 {moreLoading ? 'Loading…' : 'Show more results'}
               </button>

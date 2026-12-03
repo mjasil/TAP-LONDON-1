@@ -1,6 +1,9 @@
 'use client';
 
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
+import { cachedBrowseResults,cacheBrowseResults } from '@/lib/browseMemory';
 
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -34,11 +37,13 @@ function Results() {
     setDraft(q);
     const current = ++generation.current;
     if (q.length < 2) { setPage(EMPTY); setLoading(false); setError(false); return; }
+    const cached=cachedBrowseResults<Page>('search:'+q);
+    if (cached) {setPage(cached);setLoading(false);setError(false);return;}
     const controller = new AbortController();
     setLoading(true);
     setError(false);
     getPage(q, '', controller.signal)
-      .then(result => { if (generation.current === current) setPage(result); })
+      .then(result => { if (generation.current === current) {cacheBrowseResults('search:'+q,result);setPage(result);} })
       .catch(() => { if (!controller.signal.aborted) setError(true); })
       .finally(() => { if (generation.current === current) setLoading(false); });
     return () => controller.abort();
@@ -51,7 +56,7 @@ function Results() {
     setError(false);
     try {
       const next = await getPage(q, page.nextCursor);
-      if (generation.current === current) setPage(previous => ({ ...next, items: [...previous.items, ...next.items] }));
+      if (generation.current === current) setPage(previous => {const result={...next,items:[...previous.items,...next.items]};cacheBrowseResults('search:'+q,result);return result;});
     } catch {
       if (generation.current === current) setError(true);
     } finally {
@@ -90,7 +95,7 @@ function Results() {
         {loading && <DirectorySkeleton />}
         {error && <p role="alert" className="py-6 text-sm text-red-700">Search could not be loaded. Please try again.</p>}
         {!loading && q.length >= 2 && !error && <>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatedResults className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {page.items.map((item, index) => <Link key={`${item.section}:${item.id}:${index}`} href={item.href}
               className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-cream/10 dark:bg-navy">
               <div className="tap-search-photo relative">
@@ -108,7 +113,7 @@ function Results() {
                 {item.description && <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink/70 dark:text-cream/70">{item.description}</p>}
               </div>
             </Link>)}
-          </div>
+          </AnimatedResults>
           {page.items.length === 0 && <p className="py-12 text-center text-sm text-ink/65 dark:text-cream/65">No matches yet. Try a venue name, area or another keyword.</p>}
           {page.nextCursor && <div className="mt-10 text-center">
             <p className="mb-3 text-sm text-ink/65 dark:text-cream/65">Showing {page.items.length.toLocaleString()} of {page.total.toLocaleString()}</p>

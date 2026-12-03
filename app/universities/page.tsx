@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -12,8 +15,8 @@ import { fetchCollection } from '@/lib/firestore';
 export default function UniversitiesPage() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [visibleCount, setVisibleCount] = useState(24);
-  const [category, setCategory] = useState('All');
+  const [visibleCount, setVisibleCount] = useBrowseState("visibleCount", 24);
+  const [category, setCategory] = useBrowseState("category", 'All');
   const filtered = items.filter(item => category === 'All' || categoriesFor(item, 'universities').includes(category));
 
   const [loadFailed, setLoadFailed] = useState(false);
@@ -55,7 +58,7 @@ export default function UniversitiesPage() {
             <button onClick={load} style={{ background: '#1a1a2e', color: '#c9a84c', border: 'none', borderRadius: '10px', padding: '12px 24px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}>Retry</button>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
             {filtered.slice(0, visibleCount).map((u) => (
               <div key={u.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)' }}>
                 <div style={{ height: '150px', overflow: 'hidden' }}>
@@ -73,7 +76,7 @@ export default function UniversitiesPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </AnimatedResults>
         )}
         {!loading && filtered.length > 24 && <div className="mt-6 text-center"><p className="mb-3 text-sm text-ink/60 dark:text-cream/60">Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} results</p>{visibleCount < filtered.length && <button className="min-h-11 rounded-full bg-navy px-6 text-sm font-bold text-gold dark:border dark:border-gold/30" onClick={() => setVisibleCount(n => n + 24)}>Show more results</button>}</div>}
       </div>

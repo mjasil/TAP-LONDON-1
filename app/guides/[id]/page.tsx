@@ -1,5 +1,7 @@
 'use client';
 
+import BackToExplore from '@/components/BackToExplore';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -32,7 +34,7 @@ export default function GuideDetailPage() {
   if (!guide) return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
       <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: '2rem' }}>Guide not found</div>
-      <Link href="/guides" style={{ color: '#c9a84c' }}>← Back to Guides</Link>
+      <BackToExplore fallback="/guides" style={{ color: '#c9a84c' }}>← Back to Guides</BackToExplore>
     </div>
   );
 

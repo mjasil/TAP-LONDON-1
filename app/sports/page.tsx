@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import { useEffect, useState } from 'react';
 import sportsData from '@/data/sports.json';
 import { availableCategories } from '@/lib/filterAvailability';
@@ -7,7 +10,7 @@ import { availableCategories } from '@/lib/filterAvailability';
 const SPORTS = ['All', 'Football', 'Cricket', 'Tennis', 'Boxing & Events'];
 
 export default function SportsPage() {
-  const [activeSport, setActiveSport] = useState('All');
+  const [activeSport, setActiveSport] = useBrowseState('activeSport','All');
   const venues = (sportsData as any).venues || [];
   const leagues = (sportsData as any).leagues || [];
 
@@ -34,7 +37,7 @@ export default function SportsPage() {
         {/* Leagues */}
         <div style={{ marginBottom: '40px' }}>
           <h2 className="text-navy dark:text-[#f9f7f2]" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.6rem', fontWeight: 700, marginBottom: '16px' }}>Leagues & Tournaments</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '12px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '12px' }}>
             {leagues.filter((l: any) => activeSport === 'All' || l.sport === activeSport).map((league: any) => (
               <div key={league.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(201,168,76,0.15)', display: 'flex', gap: '0' }}>
                 <div style={{ width: '80px', flexShrink: 0 }}>
@@ -48,12 +51,12 @@ export default function SportsPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </AnimatedResults>
         </div>
 
         {/* Venues */}
         <h2 className="text-navy dark:text-[#f9f7f2]" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.6rem', fontWeight: 700, marginBottom: '16px' }}>London Sports Venues</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
+        <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
           {filteredVenues.map((venue: any) => (
             <div key={venue.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)' }}>
               <div style={{ position: 'relative', height: '160px' }}>
@@ -78,7 +81,7 @@ export default function SportsPage() {
               </div>
             </div>
           ))}
-        </div>
+        </AnimatedResults>
       </div>
     </main>
   );

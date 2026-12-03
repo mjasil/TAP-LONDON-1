@@ -24,8 +24,8 @@ function load(file) {
   const context = vm.createContext({ module, exports: module.exports, console, URL, Date, Intl,
     require(spec) {
       if (spec === 'react') return react;
-      if (spec === 'next/navigation') return { useParams: () => ({ id: state.item.id }) };
-      if (spec === 'next/link') return { __esModule: true, default: ({ href, children, ...props }) => React.createElement('a', { ...props, href }, children) };
+      if (spec === 'next/navigation') return { useParams: () => ({ id: state.item.id }),usePathname: () => '/' };
+      if (spec === 'next/link') return { __esModule: true, default: ({ href, children, scroll, ...props }) => React.createElement('a', { ...props, href }, children) };
       if (spec === '@/lib/firestore') return { fetchCollection() { throw Error('Rendering must not read the database'); }, fetchDocument() { throw Error('Rendering must not read the database'); } };
       if (spec === '@/components/Photo' || spec === '@/components/DirectoryPhoto') return { __esModule: true, default: () => null };
       if (spec.startsWith('@/')) return load(path.join(root, spec.slice(2)));

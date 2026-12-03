@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -46,8 +49,8 @@ const TIME_FILTERS = [
 export default function EventsPageClient({ initialItems }: { initialItems: any[] }) {
   const [items, setItems] = useState<any[]>(initialItems);
   const [loading, setLoading] = useState(false);
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [activeTime, setActiveTime] = useState('today');
+  const [activeCategory, setActiveCategory] = useBrowseState("activeCategory", 'All');
+  const [activeTime, setActiveTime] = useBrowseState("activeTime", 'today');
   const [todayLabel, setTodayLabel] = useState<string | null>(null);
 
   const [loadFailed, setLoadFailed] = useState(initialItems.length === 0);
@@ -110,7 +113,7 @@ export default function EventsPageClient({ initialItems }: { initialItems: any[]
             {loadFailed ? 'Events could not be loaded. Please try again later.' : `No recently verified events for ${selectedTime === 'today' ? 'today' : 'this period'} yet — check back soon.`}
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
             {filtered.map((event: any) => (
               <div key={event.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.12)' }}>
                 <ListingStructuredData item={event} type="Event" section="events" />
@@ -145,7 +148,7 @@ export default function EventsPageClient({ initialItems }: { initialItems: any[]
                 </Link>
               </div>
             ))}
-          </div>
+          </AnimatedResults>
         )}
       </div>
     </main>

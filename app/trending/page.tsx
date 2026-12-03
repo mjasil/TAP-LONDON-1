@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -11,7 +14,7 @@ const CATEGORIES = ['All', 'Trending Restaurants', 'Viral Desserts', 'New Openin
 export default function TrendingPage() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeCategory, setActiveCategory] = useBrowseState("activeCategory", 'All');
 
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -59,7 +62,7 @@ export default function TrendingPage() {
             <button onClick={load} style={{ background: '#1a1a2e', color: '#c9a84c', border: 'none', borderRadius: '10px', padding: '12px 24px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}>Retry</button>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
             {filtered.map((item, i) => (
               <div key={item.id} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)' }}>
                 <div style={{ position: 'relative', height: '180px' }}>
@@ -77,7 +80,7 @@ export default function TrendingPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </AnimatedResults>
         )}
       </div>
     </main>

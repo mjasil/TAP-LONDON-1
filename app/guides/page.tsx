@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -12,7 +15,7 @@ const CATEGORIES = ['All', 'Weekly Picks', 'Seasonal', 'Romance', 'Indoor', 'Bud
 export default function GuidesPage() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeCategory, setActiveCategory] = useBrowseState("activeCategory", 'All');
 
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -60,7 +63,7 @@ export default function GuidesPage() {
             <button onClick={load} style={{ background: '#1a1a2e', color: '#c9a84c', border: 'none', borderRadius: '10px', padding: '12px 24px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}>Retry</button>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
             {filtered.map(guide => (
               <Link key={guide.id} href={`/guides/${guide.id}`} style={{ textDecoration: 'none' }}>
                 <div className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.12)', cursor: 'pointer', height: '100%' }}>
@@ -79,7 +82,7 @@ export default function GuidesPage() {
                 </div>
               </Link>
             ))}
-          </div>
+          </AnimatedResults>
         )}
       </div>
     </main>

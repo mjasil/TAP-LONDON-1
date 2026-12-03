@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Photo from "@/components/Photo";
-import { motion } from "framer-motion";
+import { motion,useReducedMotion } from "framer-motion";
 import { Clock, MapPin, Navigation, Tag } from "lucide-react";
 import { useState } from "react";
 import { publicListingStatus } from '@/lib/nightlifeListing';
@@ -52,6 +52,7 @@ type PlaceCardProps = {
 
 export default function PlaceCard({ item, mode = "place" }: PlaceCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
+  const reduced=useReducedMotion();
 
   // Defensive guard: an item without a valid id would otherwise produce a
   // broken link like /places/undefined or /places/ (no id at all) - this
@@ -68,11 +69,8 @@ export default function PlaceCard({ item, mode = "place" }: PlaceCardProps) {
 
   const card = (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      whileHover={{ y: -5 }}
+      initial={false}
+      whileHover={reduced ? undefined : { y: -2 }}
       className="tap-glass-card group flex h-full flex-col overflow-hidden rounded-lg border border-navy/10 bg-white shadow-sm transition hover:border-gold hover:shadow-lift dark:border-gold/20 dark:bg-navy/80"
     >
       <div className="tap-listing-image relative h-[200px] overflow-hidden rounded-t-lg bg-navy">

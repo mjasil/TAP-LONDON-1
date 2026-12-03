@@ -1,5 +1,8 @@
 'use client';
 
+import { useBrowseState } from '@/lib/useBrowseState';
+
+import AnimatedResults from '@/components/AnimatedResults';
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -13,7 +16,7 @@ const CATEGORIES = ['All', 'Food Offers', 'Shopping Offers', 'Hotel Offers', 'Ki
 export default function OffersPageClient({ initialItems }: { initialItems: any[] }) {
   const [items, setItems] = useState<any[]>(initialItems);
   const [loading, setLoading] = useState(false);
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeCategory, setActiveCategory] = useBrowseState("activeCategory", 'All');
 
   const [loadFailed, setLoadFailed] = useState(initialItems.length === 0);
 
@@ -60,7 +63,7 @@ export default function OffersPageClient({ initialItems }: { initialItems: any[]
         ) : filtered.length === 0 ? (
           <p className="py-14 text-center text-ink/70 dark:text-cream/70">No verified offers are available right now. Check back soon.</p>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <AnimatedResults style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {filtered.map(offer => (
               <Link key={offer.id} href={`/offers/${encodeURIComponent(offer.id)}`} className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.07)', border: '1px solid rgba(201,168,76,0.15)', display: 'flex', textDecoration: 'none' }}>
                 <div style={{ width: '120px', flexShrink: 0, position: 'relative' }}>
@@ -80,7 +83,7 @@ export default function OffersPageClient({ initialItems }: { initialItems: any[]
                 </div>
               </Link>
             ))}
-          </div>
+          </AnimatedResults>
         )}
       </div>
     </main>

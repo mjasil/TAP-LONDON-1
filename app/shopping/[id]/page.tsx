@@ -1,5 +1,7 @@
 "use client";
 
+import BackToExplore from '@/components/BackToExplore';
+
 import PageLoading from '@/components/PageLoading';
 
 import React, { useEffect, useState } from "react";
@@ -38,7 +40,7 @@ export default function ShoppingDetailPage() {
   if (!item) return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "16px" }}>
       <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "2rem", color: "#1a1a2e" }}>Not found</div>
-      <Link href="/shopping" style={{ color: "#c9a84c", fontFamily: "'DM Sans',sans-serif" }}>← Back to Shopping</Link>
+      <BackToExplore fallback="/shopping" style={{ color: "#c9a84c", fontFamily: "'DM Sans',sans-serif" }}>← Back to Shopping</BackToExplore>
     </div>
   );
 
@@ -56,14 +58,14 @@ export default function ShoppingDetailPage() {
         )}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(26,26,46,0.92) 100%)" }} />
 
-        <Link href="/shopping" style={{
+        <BackToExplore fallback="/shopping" style={{
           position: "absolute", top: "16px", left: "16px",
           background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)",
           border: "1px solid rgba(255,255,255,0.25)", color: "#fff",
           borderRadius: "50px", padding: "8px 16px",
           fontFamily: "'DM Sans',sans-serif", fontSize: "0.8rem", fontWeight: 600,
           textDecoration: "none"
-        }}>← Shopping</Link>
+        }}>← Shopping</BackToExplore>
 
         {photos.length > 1 && (
           <div style={{

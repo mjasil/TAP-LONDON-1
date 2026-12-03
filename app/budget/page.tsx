@@ -1,5 +1,7 @@
 'use client';
 
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -106,7 +108,7 @@ export default function BudgetPage() {
               <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.5rem', fontWeight: 700, color: '#1a1a2e', marginBottom: '14px' }} className="dark:text-white">
                 {cfg.icon} {cfg.label}
               </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '14px' }}>
+              <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '14px' }}>
                 {grouped[cfg.collection].map((item: any, index: number) => (
                   <Link key={item.id} href={`${cfg.hrefBase}/${item.id}`} style={{ textDecoration: 'none' }}>
                     <div className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,0,0,0.06)', cursor: 'pointer' }}>
@@ -117,7 +119,7 @@ export default function BudgetPage() {
                     </div>
                   </Link>
                 ))}
-              </div>
+              </AnimatedResults>
             </div>
           ))
         )}

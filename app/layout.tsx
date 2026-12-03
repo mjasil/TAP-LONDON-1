@@ -5,6 +5,9 @@ import "./globals.css";
 import "./content-polish.css";
 import "./loading-polish.css";
 import "./loading-scenes.css";
+import "./interaction-polish.css";
+import BrowseRestoration from '@/components/BrowseRestoration';
+import SaveFeedback from '@/components/SaveFeedback';
 import WelcomeLoader from "@/components/WelcomeLoader";
 import { welcomeBootstrap } from "@/lib/welcome";
 import Navbar from "@/components/Navbar";
@@ -66,6 +69,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className="font-body antialiased">
         <WelcomeLoader />
         <VisitTracker />
+        <BrowseRestoration />
+        <SaveFeedback />
         <Navbar />
         <NFCBanner />
         <main className="tap-page-content">{children}</main>

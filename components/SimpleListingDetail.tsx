@@ -1,5 +1,7 @@
 'use client';
 
+import BackToExplore from '@/components/BackToExplore';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -43,7 +45,7 @@ export default function SimpleListingDetail({ section }: { section: Section }) {
   if (!item) return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f9f7f2] dark:bg-[#0d0d1a]">
       <h1 className="font-serif text-3xl text-navy dark:text-white">{config.notFound}</h1>
-      <Link href={`/${config.path}`} className="text-gold">← Back to {config.title}</Link>
+      <BackToExplore fallback={`/${config.path}`} className="text-gold">← Back to {config.title}</BackToExplore>
     </main>
   );
 
@@ -66,7 +68,7 @@ export default function SimpleListingDetail({ section }: { section: Section }) {
       <div className="relative mx-auto h-[42vh] min-h-[260px] max-h-[500px] max-w-[1400px] overflow-hidden bg-navy">
         {item.image && <img src={item.image} alt={item.imageIsIllustrative ? 'Illustrative image' : item.name} className="h-full w-full object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/20 to-transparent" />
-        <Link href={`/${config.path}`} className="absolute left-4 top-4 rounded-full border border-white/30 bg-navy/50 px-4 py-2 text-sm font-semibold text-white backdrop-blur">← Back</Link>
+        <BackToExplore fallback={`/${config.path}`} className="absolute left-4 top-4 rounded-full border border-white/30 bg-navy/50 px-4 py-2 text-sm font-semibold text-white backdrop-blur">← Back</BackToExplore>
         <div className="absolute bottom-0 left-0 right-0 p-5">
           {item.category && <p className="mb-2 text-xs font-bold uppercase tracking-widest text-gold">{item.category}</p>}
           <h1 className="font-serif text-3xl font-bold text-white sm:text-5xl">{item.name}</h1>
@@ -111,7 +113,7 @@ export default function SimpleListingDetail({ section }: { section: Section }) {
         {safeExternalUrl(item.mapsUrl) && (
           <a href={safeExternalUrl(item.mapsUrl)!} target="_blank" rel="noopener noreferrer" className="mb-3 block rounded-full bg-navy px-5 py-3 text-center font-bold text-gold">📍 Get Directions on Google Maps</a>
         )}
-        <Link href={`/${config.path}`} className="block rounded-full border-2 border-navy px-5 py-3 text-center font-semibold text-navy dark:border-white dark:text-white">← Back to {config.title}</Link>
+        <BackToExplore fallback={`/${config.path}`} className="block rounded-full border-2 border-navy px-5 py-3 text-center font-semibold text-navy dark:border-white dark:text-white">← Back to {config.title}</BackToExplore>
       </div>
     </main>
   );

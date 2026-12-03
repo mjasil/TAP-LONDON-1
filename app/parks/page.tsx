@@ -1,5 +1,7 @@
 'use client';
 
+import AnimatedResults from '@/components/AnimatedResults';
+
 import PageLoading from '@/components/PageLoading';
 
 import { useEffect, useState } from 'react';
@@ -40,7 +42,7 @@ export default function ParksPage() {
         ) : items.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.4)', fontFamily: "'DM Sans', sans-serif" }}>No parks found yet.</div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+          <AnimatedResults style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
             {items.map((park: any) => (
               <Link key={park.id} href={`/places/${park.id}`} style={{ textDecoration: 'none' }}>
                 <div className="bg-white dark:bg-[#1a1a2e]" style={{ borderRadius: '14px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid rgba(201,168,76,0.1)', cursor: 'pointer' }}>
@@ -59,7 +61,7 @@ export default function ParksPage() {
                 </div>
               </Link>
             ))}
-          </div>
+          </AnimatedResults>
         )}
       </div>
     </main>
