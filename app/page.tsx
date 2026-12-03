@@ -1,11 +1,21 @@
 import HomePageClient from '@/components/HomePageClient';
 import './home.css';
 import placesData from '@/data/places.json';
+import savedPlaces from '@/public/catalogue/places.json';
 
 const FEATURED_IDS = ['tower-of-london', 'british-museum', 'covent-garden', 'london-eye', 'hyde-park', 'natural-history-museum'];
+const FEATURED_NOTES: Record<string, { description: string; entryFee: string }> = {
+  'tower-of-london': { description: 'Crown Jewels, royal stories and a walk through London’s history.', entryFee: 'Ticketed entry' },
+  'british-museum': { description: 'Explore the Great Court and collections from across the world.', entryFee: 'Free general admission' },
+  'covent-garden': { description: 'Market stalls, street performances and a pause in the piazza.', entryFee: 'Free to explore' },
+  'london-eye': { description: 'See the Thames and Westminster from above the South Bank.', entryFee: 'Ticketed entry' },
+  'hyde-park': { description: 'Follow the Serpentine for a quieter hour in the city.', entryFee: 'Free to explore' },
+  'natural-history-museum': { description: 'Dinosaurs, a blue whale and the natural world in South Kensington.', entryFee: 'Free general admission' },
+};
 const featuredPlaces = FEATURED_IDS.flatMap(id => {
   const place = placesData.items.find(item => item.id === id);
-  return place ? [{ id: place.id, name: place.name, area: place.area, description: place.description, entryFee: place.entryFee, image: place.image }] : [];
+  const saved = savedPlaces.find(item => item.id === id);
+  return place ? [{ id: place.id, name: place.name, area: place.area, image: saved?.image || place.image, ...FEATURED_NOTES[id] }] : [];
 });
 
 const DEFAULT_HERO = 'https://images.pexels.com/photos/672532/pexels-photo-672532.jpeg?auto=compress&cs=tinysrgb&w=1920';
