@@ -7,6 +7,7 @@ import { readSavedPlaces, toggleSavedPlace } from '@/lib/savedPlaces';
 import { availableCategories, MIN_FILTER_RESULTS } from "@/lib/filterAvailability";
 import { isOpenAt } from "@/lib/openingHours";
 import { isFullyFree } from '@/lib/entryFee';
+import { categoriesFor } from '@/public/directory-categories';
 
 type DirectoryClientProps = {
   items: CardItem[];
@@ -125,7 +126,7 @@ export default function DirectoryClient({
     const eligible = mode === 'shopping' ? tabs.filter(category =>
       category === 'All' || items.some(item => (item.category ?? item.section) === category)
     ) : availableCategories(items, tabs, (item: any, category) =>
-      (item.category ?? item.section ?? item.sport) === category
+      categoriesFor(item, mode === 'place' ? 'places' : mode).includes(category) || item.sport === category
     );
     return tabs.includes('All') ? eligible : ['All', ...eligible];
   }, [items, tabs, mode]);
@@ -143,7 +144,7 @@ export default function DirectoryClient({
   };
 
   const baseItems = items.filter((item: any) =>
-    (selectedTab === 'All' || (item.category ?? item.section ?? item.sport) === selectedTab)
+    (selectedTab === 'All' || categoriesFor(item, mode === 'place' ? 'places' : mode).includes(selectedTab) || item.sport === selectedTab)
     && queryMatches(item)
   );
 

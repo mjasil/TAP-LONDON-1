@@ -6,6 +6,6 @@ export function availableCategories<T>(
   matches: (item: T, category: string) => boolean,
 ): string[] {
   return categories.filter(category =>
-    category === 'All' || items.filter(item => matches(item, category)).length >= MIN_FILTER_RESULTS
+    category === 'All' || items.some(item => matches(item, category))
   );
 }

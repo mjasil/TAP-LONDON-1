@@ -5,8 +5,9 @@ import { fetchCollection } from '@/lib/firestore';
 import { availableCategories } from '@/lib/filterAvailability';
 import Link from 'next/link';
 import Photo from '@/components/Photo';
+import { categoriesFor } from '@/public/directory-categories';
 
-const CATEGORIES = ['All', 'Hotels', '5-star', '4-star', 'Budget', 'Family', 'Spa', 'Luxury'];
+const CATEGORIES = ['All', 'Hotels', '5-star', '4-star', '3-star', 'Budget', 'Family', 'Spa', 'Boutique', 'Luxury', 'Mid-range', 'Apart-hotel'];
 const AMENITY_FILTERS = ['Pool', 'Spa', 'Family Friendly', 'Restaurant', 'Gym'];
 const PAGE_SIZE = 24;
 
@@ -60,8 +61,7 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
 
   const filtered = items.filter(h => {
     const matchCat = activeCategory === 'All' 
-      || h.category === activeCategory
-      || (activeCategory === 'Spa' && (h.amenities || []).some((a: string) => /spa/i.test(a)));
+      || categoriesFor(h, 'hotels').includes(activeCategory);
     const matchSearch = !search || h.name.toLowerCase().includes(search.toLowerCase()) || h.area?.toLowerCase().includes(search.toLowerCase());
     return matchCat && matchSearch;
   });
@@ -86,7 +86,7 @@ export default function HotelsPageClient({ initialItems }: { initialItems: any[]
         {/* Category tabs */}
         <div className="tap-hotels-tabs" role="group" aria-label="Hotel categories" style={{ display: 'flex', gap: '8px', marginBottom: '28px', flexWrap: 'wrap' }}>
           {availableCategories(items, CATEGORIES, (hotel: any, cat) =>
-            hotel.category === cat || (cat === 'Spa' && (hotel.amenities || []).some((a: string) => /spa/i.test(a)))
+            categoriesFor(hotel, 'hotels').includes(cat)
           ).map(cat => (
             <button key={cat} onClick={() => { setActiveCategory(cat); setVisibleCount(PAGE_SIZE); }} style={{ padding: '8px 20px', borderRadius: '40px', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", fontSize: '0.82rem', fontWeight: 600, background: activeCategory === cat ? '#c9a84c' : 'rgba(26,26,46,0.08)', color: activeCategory === cat ? '#1a1a2e' : '#666', transition: 'all 0.2s' }}>{cat}</button>
           ))}

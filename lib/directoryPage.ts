@@ -7,7 +7,7 @@ const REFERENCE_ROOT = `projects/${PROJECT_ID}/databases/(default)/documents`;
 const SECTIONS = new Set(['places', 'food', 'nightlife', 'kids', 'hotels', 'shopping']);
 const CARD_FIELDS = [
   'name', 'category', 'section', 'shoppingCategory', 'area', 'location', 'description', 'image',
-  'imageCredit', 'imageLicense', 'imageIsIllustrative', 'imagePosition', 'mapsUrl', 'openingHours',
+  'imageCredit', 'imageLicense', 'imageSourceUrl', 'imageLicenseUrl', 'imageChanges', 'imageIsIllustrative', 'imagePosition', 'mapsUrl', 'openingHours',
   'entryFee', 'priceType', 'priceRange', 'cuisine', 'type', 'icon', 'halal',
   'verifiedHalal', 'mustTry', 'vibe', 'opinion', 'tags', 'nearestStation', 'phone',
   'recommended', 'familyFriendlyBadge', 'listingStatus', 'partnerConfirmed',
@@ -46,7 +46,7 @@ function queryFor(section: string, category: string, search: string, filter: str
   const where = key
     ? { fieldFilter: { field: { fieldPath: 'directoryKeys' }, op: 'ARRAY_CONTAINS', value: { stringValue: key } } }
     : category && category !== 'All'
-      ? { fieldFilter: { field: { fieldPath: 'category' }, op: 'EQUAL', value: { stringValue: category } } }
+      ? { fieldFilter: { field: { fieldPath: 'directoryKeys' }, op: 'ARRAY_CONTAINS', value: { stringValue: `c:${normalizeDirectoryQuery(category)}` } } }
       : undefined;
   const common: any = {
     from: [{ collectionId: section }],
