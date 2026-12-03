@@ -7,7 +7,7 @@ import Link from 'next/link';
 import Photo from '@/components/Photo';
 import { categoriesFor } from '@/public/directory-categories';
 
-const CATEGORIES = ['All', 'Hotels', '5-star', '4-star', '3-star', 'Budget', 'Family', 'Spa', 'Boutique', 'Luxury', 'Mid-range', 'Apart-hotel'];
+const CATEGORIES = ['All', 'Hotels', '5-star', '4-star', '3-star', 'Budget', 'Family', 'Spa', 'Boutique'];
 const AMENITY_FILTERS = ['Pool', 'Spa', 'Family Friendly', 'Restaurant', 'Gym'];
 const PAGE_SIZE = 24;
 

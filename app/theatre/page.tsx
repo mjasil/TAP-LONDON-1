@@ -7,7 +7,7 @@ import PhotoCredit from '@/components/PhotoCredit';
 import { categoriesFor } from '@/public/directory-categories';
 import { availableCategories } from '@/lib/filterAvailability';
 
-const CATEGORIES = ['All', 'Musical', 'Play', 'Family', 'Comedy', 'Dance', 'Opera', 'Concert', 'Entertainment', 'Christmas', 'Pantomime', 'Theatre Venues'];
+const CATEGORIES = ['All', 'Musical', 'Play', 'Theatre Venues'];
 
 export default function TheatrePage() {
   const [items, setItems] = useState<any[]>([]);
