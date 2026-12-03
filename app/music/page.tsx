@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useEffect, useState } from 'react';
 import { fetchCollection } from '@/lib/firestore';
 import DirectoryPhoto from '@/components/DirectoryPhoto';
@@ -54,7 +56,7 @@ export default function MusicPage() {
         </div>
 
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.3)', fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+          <PageLoading compact />
          ) : loadFailed ? (
           <div style={{ textAlign: 'center', padding: '60px', fontFamily: "'DM Sans', sans-serif" }}>
             <div style={{ color: 'rgba(26,26,46,0.5)', marginBottom: '16px' }}>Couldn't load this right now. Please try again.</div>

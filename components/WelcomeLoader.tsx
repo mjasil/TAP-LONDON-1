@@ -2,11 +2,15 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import LoadingScene from './LoadingScene';
+import { loadingThemeForPath } from '@/lib/loadingThemes';
 
 export default function WelcomeLoader() {
   const pathname = usePathname();
   const initialPath = useRef(pathname);
   const skipRef = useRef<HTMLButtonElement>(null);
+  const theme = loadingThemeForPath(pathname);
+  const themed = pathname !== '/';
 
   useEffect(() => {
     const root = document.documentElement;
@@ -61,14 +65,14 @@ export default function WelcomeLoader() {
   }, [pathname]);
 
   return (
-    <div className="tap-welcome">
-      <div className="tap-welcome-content">
-        <svg className="tap-welcome-route" width="128" height="48" viewBox="0 0 128 48" fill="none" aria-hidden="true">
+    <div className={`tap-welcome${themed ? ' tap-welcome-themed' : ''}`} style={themed ? { background: theme.background, color: theme.ink } : undefined}>
+      <div className={`tap-welcome-content${themed ? ' tap-welcome-content-themed' : ''}`}>
+        {themed ? <LoadingScene section={pathname} /> : <><svg className="tap-welcome-route" width="128" height="48" viewBox="0 0 128 48" fill="none" aria-hidden="true">
           <path d="M12 35C34 35 30 12 54 12S80 35 116 35" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           <circle cx="12" cy="35" r="4" fill="currentColor" /><circle cx="54" cy="12" r="4" fill="currentColor" /><circle cx="116" cy="35" r="4" fill="currentColor" />
         </svg>
         <span className="tap-welcome-brand" translate="no">TAP LONDON</span>
-        <div role="status" aria-live="polite"><h2>Getting London ready for you…</h2><p>Places, food and little discoveries.</p></div>
+        <div role="status" aria-live="polite"><h2>Getting London ready for you…</h2><p>Places, food and little discoveries.</p></div></>}
         <button ref={skipRef} type="button" onClick={() => window.dispatchEvent(new Event('tap-welcome-dismiss'))}>Explore now <span aria-hidden="true">↗</span></button>
       </div>
     </div>

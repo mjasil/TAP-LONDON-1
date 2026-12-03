@@ -1,0 +1,67 @@
+/* The same travel-guide concept, with a palette and illustrated template per section. */
+.tap-loading-scene {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; align-content: center; justify-items: center; gap: 24px;
+  min-height: clamp(360px, 70svh, 680px); padding: 48px 24px;
+  background: var(--scene-bg); color: var(--scene-ink);
+  font-family: var(--font-poppins), Arial, sans-serif; text-align: center;
+}
+.tap-loading-scene::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .055; }
+.tap-loading-scene[data-loading-template="map"]::before { background-image: linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(transparent,black,transparent); }
+.tap-scene-frame { position: relative; width: min(280px,100%); color: var(--scene-accent); }
+.tap-scene-drawing { display: block; width: 100%; height: auto; }
+.tap-scene-caption { display: block; margin-top: 8px; font-size: .8125rem; font-weight: 500; letter-spacing: .04em; }
+.tap-loading-scene[data-loading-template="postcard"] .tap-scene-frame { padding: 10px 14px 16px; border: 1px solid currentColor; border-radius: 3px; transform: rotate(-2deg); }
+.tap-loading-scene[data-loading-template="ticket"] .tap-scene-frame { padding: 2px 10px 16px; border: 1px solid currentColor; border-radius: 12px; }
+.tap-loading-scene[data-loading-template="ticket"] .tap-scene-caption { border-top: 1px dashed currentColor; padding-top: 12px; }
+.tap-loading-scene[data-loading-template="night"] .tap-scene-frame { border-bottom: 1px solid currentColor; padding-bottom: 12px; }
+.tap-scene-copy { width: min(100%,480px); }
+.tap-scene-brand { display: block; color: var(--scene-accent); font-size: .75rem; font-weight: 600; letter-spacing: .18em; }
+.tap-loading-scene .tap-scene-copy h2 { margin: 14px 0 10px; color: var(--scene-ink) !important; font-size: clamp(1.375rem,3vw,1.875rem) !important; font-weight: 500 !important; line-height: 1.35 !important; letter-spacing: -.025em; text-wrap: balance; }
+.tap-loading-scene .tap-scene-copy p { margin: 0 auto; color: var(--scene-muted) !important; font-size: 1rem; line-height: 1.7; max-width: 400px; }
+.tap-scene-progress { position: relative; display: block; width: 96px; height: 2px; margin: 26px auto 14px; overflow: hidden; background: var(--scene-muted); }
+.tap-scene-progress > span { position: absolute; width: 42px; height: 100%; background: var(--scene-accent); animation: tap-scene-progress 1.5s ease-in-out infinite; }
+.tap-scene-note { display: block; color: var(--scene-muted); font-size: .8125rem; line-height: 1.6; }
+.tap-scene-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: tap-scene-draw 2.4s ease-out infinite; }
+.tap-scene-steam { animation: tap-scene-steam 2.4s ease-in-out infinite; }
+.tap-scene-wave { transform-origin: 50% 50%; animation: tap-scene-wave 1.8s ease-in-out infinite; }
+.tap-scene-key { transform-origin: 109px 72px; animation: tap-scene-key 3s ease-in-out infinite; }
+.tap-scene-wheel { transform-origin: 140px 78px; animation: tap-scene-wheel 24s linear infinite; }
+.tap-scene-leaf { transform-origin: 140px 149px; animation: tap-scene-key 4s ease-in-out infinite; }
+.tap-scene-spotlight { animation: tap-scene-glow 2.4s ease-in-out infinite; }
+.tap-scene-ball { transform-origin: 140px 90px; animation: tap-scene-wheel 20s linear infinite; }
+.tap-loading-scene-compact { min-height: 0; grid-template-columns: 132px minmax(0,1fr); justify-content: center; justify-items: start; gap: 24px; padding: 28px; border-radius: 12px; margin-bottom: 20px; text-align: left; }
+.tap-loading-scene-compact .tap-scene-frame { width: 132px; }
+.tap-loading-scene-compact .tap-scene-caption { display: none; }
+.tap-loading-scene-compact .tap-scene-copy { max-width: 480px; }
+.tap-loading-scene-compact .tap-scene-copy h2 { font-size: 1.125rem !important; margin: 8px 0; }
+.tap-loading-scene-compact .tap-scene-copy p { max-width: none; margin: 0; font-size: .875rem; }
+.tap-loading-scene-compact .tap-scene-progress { margin: 16px 0 10px; }
+.tap-loading-scene-compact[data-loading-template="ticket"] .tap-scene-frame { padding-bottom: 2px; }
+.tap-welcome-content-themed { width: min(100%,640px); }
+.tap-welcome-themed .tap-loading-scene { min-height: 0; padding: 0; background: transparent; }
+.tap-welcome-themed button { color: inherit; border-color: currentColor; font-size: .875rem; }
+/* Cached pages reveal immediately. Loading scenes never impose a minimum wait. */
+.tap-route-enter { animation: tap-page-arrive .22s ease-out; }
+@keyframes tap-page-arrive { from { opacity: .6; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+@keyframes tap-scene-draw { 65%,100% { stroke-dashoffset: 0; } }
+@keyframes tap-scene-steam { 0%,100% { opacity: .2; transform: translateY(4px); } 50% { opacity: 1; transform: translateY(-4px); } }
+@keyframes tap-scene-wave { 0%,100% { transform: scaleY(.65); } 50% { transform: scaleY(1); } }
+@keyframes tap-scene-key { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes tap-scene-wheel { to { transform: rotate(360deg); } }
+@keyframes tap-scene-glow { 0%,100% { opacity: .25; } 50% { opacity: .65; } }
+@keyframes tap-scene-progress { from { transform: translateX(-44px); } to { transform: translateX(98px); } }
+@media (max-width: 640px) {
+  .tap-loading-scene { min-height: min(560px,76svh); gap: 20px; padding: 36px 20px; }
+  .tap-scene-frame { width: 220px; }
+  .tap-loading-scene-compact { min-height: 0; grid-template-columns: 88px minmax(0,1fr); gap: 16px; padding: 20px 16px; }
+  .tap-loading-scene-compact .tap-scene-frame { width: 88px; padding: 4px 6px; }
+  .tap-loading-scene-compact .tap-scene-copy h2 { font-size: 1rem !important; }
+  .tap-loading-scene-compact .tap-scene-copy p { display: none; }
+  .tap-loading-scene-compact .tap-scene-note { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-loading-scene *, .tap-route-enter { animation: none !important; transition: none !important; }
+  .tap-scene-line { stroke-dashoffset: 0; }
+  .tap-scene-progress > span { position: static; display: block; margin: auto; }
+}

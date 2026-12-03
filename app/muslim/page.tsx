@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useEffect, useState } from 'react';
 import DirectoryClient from '@/components/DirectoryClient';
 import { fetchCollection } from '@/lib/firestore';
@@ -35,7 +37,7 @@ export default function MuslimPage() {
           <p className="mt-5 text-lg leading-8 text-ink/70 dark:text-cream/70">Halal food, mosques, prayer rooms and Islamic sites across London.</p>
         </div>
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.3)', fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+          <PageLoading compact />
         ) : (
           <DirectoryClient items={items} tabs={["Mosques", "Halal Food", "Prayer Rooms", "Islamic Sites"]} mode="muslim" searchPlaceholder="Search halal food or mosques" />
         )}

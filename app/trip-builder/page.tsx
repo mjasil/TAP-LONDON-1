@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { fetchCollection } from '@/lib/firestore';
@@ -382,19 +384,7 @@ export default function TripBuilderPage() {
           </div>
         )}
 
-        {step === 'loading' && (
-          <div style={{ textAlign: 'center', padding: '100px 20px' }}>
-            <div style={{
-              width: '54px', height: '54px', margin: '0 auto 24px', borderRadius: '50%',
-              border: '2px solid rgba(201,168,76,0.2)', borderTopColor: '#c9a84c',
-              animation: 'tap-spin 0.9s linear infinite',
-            }} />
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)' }}>
-              Drafting your {days}-day itinerary...
-            </p>
-            <style>{'@keyframes tap-spin { to { transform: rotate(360deg); } }'}</style>
-          </div>
-        )}
+        {step === 'loading' && <PageLoading section="trip-builder" message={`Putting your ${days}-day London trip together.`} />}
 
         {step === 'error' && (
           <div style={{ textAlign: 'center', padding: '80px 20px', fontFamily: "'DM Sans', sans-serif" }}>

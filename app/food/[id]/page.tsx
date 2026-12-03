@@ -1,5 +1,7 @@
 "use client";
 
+import PageLoading from '@/components/PageLoading';
+
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -46,7 +48,7 @@ export default function FoodDetailPage() {
     return () => { active = false; };
   }, [id]);
 
-  if (loading) return <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ fontFamily: "'DM Sans',sans-serif", color: "rgba(26,26,46,0.4)" }}>Loading...</div></div>;
+  if (loading) return <PageLoading />;
   if (!item) return <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "16px" }}><div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "2rem" }}>Not found</div><Link href="/food" style={{ color: "#c9a84c" }}>← Back</Link></div>;
 
   const photos = (item.gallery || []).filter((photo: string) => photo && photo !== item.image);

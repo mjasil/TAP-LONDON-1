@@ -8,8 +8,9 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown, MapPin } from 'lu
 import SearchBar from '@/components/SearchBar';
 import NearMe from '@/components/NearMe';
 import { fetchCollection } from '@/lib/firestore';
+import LoadingScene from '@/components/LoadingScene';
 
-const LondonQuiz = dynamic(() => import('@/components/LondonQuiz'), { loading: () => <p role="status">Loading trip ideas…</p> });
+const LondonQuiz = dynamic(() => import('@/components/LondonQuiz'), { loading: () => <LoadingScene section="trip-builder" compact message="Getting your London trip ideas ready." /> });
 
 type FeaturedPlace = {
   id: string; name: string; area: string; description: string; entryFee: string; image: string;

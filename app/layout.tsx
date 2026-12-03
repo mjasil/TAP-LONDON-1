@@ -4,6 +4,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import "./content-polish.css";
 import "./loading-polish.css";
+import "./loading-scenes.css";
 import WelcomeLoader from "@/components/WelcomeLoader";
 import { welcomeBootstrap } from "@/lib/welcome";
 import Navbar from "@/components/Navbar";

@@ -1,5 +1,7 @@
 'use client';
 
+import PageLoading from '@/components/PageLoading';
+
 import { useState } from 'react';
 import DirectoryClient from '@/components/DirectoryClient';
 import { fetchCollection } from '@/lib/firestore';
@@ -35,7 +37,7 @@ export default function EmergencyPageClient({ initialItems }: { initialItems: an
           <a href="tel:111" className="rounded-full bg-white px-5 py-3 font-bold text-navy">Urgent medical advice: call 111</a>
         </div>
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'rgba(26,26,46,0.3)', fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+          <PageLoading compact />
         ) : loadFailed ? (
           <div className="py-14 text-center text-ink/70 dark:text-cream/70">Couldn't load the directory. <button onClick={load} className="font-bold text-gold">Retry</button></div>
         ) : (

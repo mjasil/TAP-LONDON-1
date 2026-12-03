@@ -1,5 +1,7 @@
 "use client";
 
+import PageLoading from '@/components/PageLoading';
+
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -85,11 +87,7 @@ export default function PlaceDetailPage() {
     load();
   }, [id]);
 
-  if (loading) return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f9f7f2" }}>
-      <div style={{ fontFamily: "'DM Sans',sans-serif", color: "rgba(26,26,46,0.4)" }}>Loading...</div>
-    </div>
-  );
+  if (loading) return <PageLoading />;
 
   if (!place) return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "16px" }}>
