@@ -47,7 +47,7 @@ export default function Footer() {
         © 2026 TAP LONDON. Tourism information changes; always check official venues before visiting.
         <p className="mt-2">
           Map data © <a href="https://www.openstreetmap.org/copyright" className="underline">OpenStreetMap contributors</a> · ODbL ·{' '}
-          <a href="/open-data/osm-london-catalogue.json" className="underline" download>Open-data catalogue</a>
+          <a href="/open-data/london-catalogue.json" className="underline" download>Open-data catalogue</a>
         </p>
       </div>
     </footer>

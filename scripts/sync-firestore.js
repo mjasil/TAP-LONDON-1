@@ -83,7 +83,16 @@ async function syncSection(sectionFile) {
   const extra = fs.existsSync(supplements) ? fs.readdirSync(supplements)
     .filter(name => name.startsWith(sectionFile + '-') && name.endsWith('.json'))
     .flatMap(name => JSON.parse(fs.readFileSync(path.join(supplements, name), 'utf8')).items || []) : [];
-  const items = [...(data.items || data.venues || (Array.isArray(data) ? data : [])), ...extra];
+  // Old seed files sometimes repeat the same stable ID. Coalesce those rows
+  // in their original order, matching the previous merge-write behaviour.
+  // Supplements must still never collide with a seed or another new card.
+  const baseRows = data.items || data.venues || (Array.isArray(data) ? data : []);
+  const coalesced = new Map();
+  baseRows.forEach((row, i) => {
+    const id = row.id || slugify(row.name || `item-${i}`);
+    coalesced.set(id, { ...coalesced.get(id), ...row, id });
+  });
+  const items = [...coalesced.values(), ...extra];
   if (new Set(items.map((item, i) => item.id || slugify(item.name || `item-${i}`))).size !== items.length) throw new Error(`Duplicate seed IDs in ${sectionFile}`);
   if (!items.length) {
     console.log(`Skipped ${sectionFile} - no items`);
