@@ -1,5 +1,7 @@
 // Firestore's single array-contains index supports category, one quick filter,
 // and prefix search together without loading a whole collection in the browser.
+const { categoriesFor } = require('../public/directory-categories');
+
 function normalize(value) {
   return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -9,7 +11,7 @@ function filtersFor(item, section) {
   const result = [];
   const fee = String(item.entryFee || '');
   if (section === 'places' || section === 'kids') {
-    if ((item.priceType === 'Free' || /^free(?: entry)?$/i.test(fee)) && !/£\s?\d/.test(fee)) result.push('free');
+    if ((item.priceType === 'Free' || /^free(?:\s|$)/i.test(fee)) && !/£\s?\d|paid|charges?|tickets? from|exhibition adult/i.test(fee)) result.push('free');
   }
   if (section === 'kids') {
     if (/museum|aquarium|indoor/i.test(item.category || '')) result.push('indoor');
@@ -20,14 +22,14 @@ function filtersFor(item, section) {
     if (item.priceRange === '£' || (item.tags || []).includes('cheap-eats')) result.push('cheap');
   }
   if (section === 'nightlife') {
-    if (/rooftop/i.test(item.category || '')) result.push('rooftop');
+    if (categoriesFor(item, section).includes('Rooftop Bars')) result.push('rooftop');
     if (item.openLate === true || /2[2-3]:00|midnight|late|24 hour/i.test(item.openingHours || '')) result.push('open-late');
   }
   return result;
 }
 
-function prefixesFor(item) {
-  const phrases = [item.name, item.area, item.location, item.category, item.cuisine, item.type]
+function prefixesFor(item, section) {
+  const phrases = [item.name, ...categoriesFor(item, section), item.area, item.location, item.category, item.cuisine, item.type]
     .map(normalize).filter(Boolean);
   const prefixes = new Set();
   for (const phrase of phrases) {
@@ -37,23 +39,24 @@ function prefixesFor(item) {
       }
     }
   }
-  return [...prefixes].slice(0, 140);
+  return [...prefixes].slice(0, 180);
 }
 
 function directoryKeys(item, section) {
-  const category = normalize(item.category || item.section || '');
+  const categories = categoriesFor(item, section).map(normalize);
   const filters = filtersFor(item, section);
   const keys = new Set();
+  for (const category of categories) keys.add(`c:${category}`);
   for (const filter of filters) {
     keys.add(`f:${filter}`);
-    if (category) keys.add(`cf:${category}:${filter}`);
+    for (const category of categories) keys.add(`cf:${category}:${filter}`);
   }
-  for (const prefix of prefixesFor(item)) {
+  for (const prefix of prefixesFor(item, section)) {
     keys.add(`q:${prefix}`);
-    if (category) keys.add(`cq:${category}:${prefix}`);
+    for (const category of categories) keys.add(`cq:${category}:${prefix}`);
     for (const filter of filters) {
       keys.add(`fq:${filter}:${prefix}`);
-      if (category) keys.add(`cfq:${category}:${filter}:${prefix}`);
+      for (const category of categories) keys.add(`cfq:${category}:${filter}:${prefix}`);
     }
   }
   return [...keys];

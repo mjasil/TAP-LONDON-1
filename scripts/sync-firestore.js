@@ -13,6 +13,14 @@ const path = require('path');
 const { isDeepStrictEqual } = require('node:util');
 const { directoryKeys } = require('./directory-keys');
 const { seedDescriptionRepair } = require('./seed-description-repairs');
+const browseEnrichment = require('../data/subcategory-enrichment.json');
+
+function mergeBrowseFields(existing = {}, seed = {}, extra = {}) {
+  const tags = Array.from(new Set([existing.tags, seed.tags, extra.tags].flatMap(value => Array.isArray(value) ? value : [])));
+  const evidence = [existing.categoryEvidence, seed.categoryEvidence, extra.categoryEvidence].flatMap(value => Array.isArray(value) ? value : []);
+  const unique = Array.from(new Map(evidence.map(value => [`${value.category}:${value.sourceUrl}`, value])).values());
+  return { ...(tags.length ? { tags } : {}), ...(unique.length ? { categoryEvidence: unique } : {}) };
+}
 
 const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_KEY);
 
@@ -22,7 +30,7 @@ admin.initializeApp({
 
 const db = admin.firestore();
 
-const PROTECTED_FIELDS = ['image', 'gallery', 'description', 'imageCredit', 'imageSourceUrl', 'imageLicense', 'imageLicenseUrl'];
+const PROTECTED_FIELDS = ['image', 'gallery', 'description', 'imageCredit', 'imageSourceUrl', 'imageLicense', 'imageLicenseUrl', 'imageIsIllustrative', 'imageRightsConfirmed', 'imageChanges'];
 // Correct six broken seed images only when the live listing still points at
 // the original broken Unsplash asset. Admin-selected replacements are safe.
 const HIDDEN_GEM_IMAGE_REPAIRS = {
@@ -71,7 +79,12 @@ async function syncSection(sectionFile) {
 
   const raw = fs.readFileSync(filePath, 'utf-8');
   const data = JSON.parse(raw);
-  const items = data.items || data.venues || (Array.isArray(data) ? data : []);
+  const supplements = path.join(__dirname, '..', 'data', 'supplements');
+  const extra = fs.existsSync(supplements) ? fs.readdirSync(supplements)
+    .filter(name => name.startsWith(sectionFile + '-') && name.endsWith('.json'))
+    .flatMap(name => JSON.parse(fs.readFileSync(path.join(supplements, name), 'utf8')).items || []) : [];
+  const items = [...(data.items || data.venues || (Array.isArray(data) ? data : [])), ...extra];
+  if (new Set(items.map((item, i) => item.id || slugify(item.name || `item-${i}`))).size !== items.length) throw new Error(`Duplicate seed IDs in ${sectionFile}`);
   if (!items.length) {
     console.log(`Skipped ${sectionFile} - no items`);
     return;
@@ -113,6 +126,15 @@ async function syncSection(sectionFile) {
 
   let batch = db.batch();
   let count = 0;
+  let batchBytes = 0;
+  async function enqueue(ref, value) {
+    const bytes = Buffer.byteLength(JSON.stringify(value), 'utf8');
+    if (count && (count >= 100 || batchBytes + bytes > 4 * 1024 * 1024)) {
+      await batch.commit(); batch = db.batch(); count = 0; batchBytes = 0;
+    }
+    batch.set(ref, value, { merge: true });
+    count++; batchBytes += bytes;
+  }
   let added = 0;
   let updated = 0;
   let skippedDeleted = 0;
@@ -121,9 +143,8 @@ async function syncSection(sectionFile) {
   for (let i = 0; i < items.length; i++) {
     const item = { ...items[i] };
     const id = item.id || slugify(item.name || `item-${i}`);
-    if (['places', 'food', 'nightlife', 'kids', 'hotels', 'shopping'].includes(sectionFile)) {
-      item.directoryKeys = directoryKeys(item, sectionFile);
-    }
+    const saved = existingById.get(id) || {};
+    Object.assign(item, mergeBrowseFields(saved, item, (browseEnrichment[collectionName] || {})[id]));
 
     if (!existingIds.has(id) && deletedIds.has(id)) {
       skippedDeleted++;
@@ -137,6 +158,11 @@ async function syncSection(sectionFile) {
       if (sectionFile === 'nightlife') NIGHTLIFE_ADMIN_FIELDS.forEach(f => delete item[f]);
       if (sectionFile === 'events' || sectionFile === 'offers') REVIEW_FIELDS.forEach(f => delete item[f]);
       const existing = existingById.get(id);
+      // Preserve an editor's category choices. Browse aliases add relevant
+      // groups without rewriting the original classification or text.
+      for (const field of ['category', 'section', 'shoppingCategory']) {
+        if (existing[field] !== undefined) item[field] = existing[field];
+      }
       Object.assign(item, seedDescriptionRepair(sectionFile, id, existing, items[i]));
       if (sectionFile === 'hidden-gems' &&
           HIDDEN_GEM_IMAGE_REPAIRS[id] &&
@@ -160,6 +186,9 @@ async function syncSection(sectionFile) {
         delete item.latitude;
         delete item.longitude;
       }
+      if (['places', 'food', 'nightlife', 'kids', 'hotels', 'shopping'].includes(sectionFile)) {
+        item.directoryKeys = directoryKeys({ ...existing, ...item }, sectionFile);
+      }
       const changes = Object.fromEntries(Object.entries(item).filter(([key, value]) =>
         !isDeepStrictEqual(value, existing[key])
       ));
@@ -167,22 +196,27 @@ async function syncSection(sectionFile) {
         unchanged++;
         continue;
       }
-      batch.set(ref, changes, { merge: true });
+      await enqueue(ref, changes);
       updated++;
     } else {
-      batch.set(ref, { ...item, order: i }, { merge: true });
+      if (['places', 'food', 'nightlife', 'kids', 'hotels', 'shopping'].includes(sectionFile)) item.directoryKeys = directoryKeys(item, sectionFile);
+      await enqueue(ref, { ...item, order: i });
       added++;
     }
 
-    count++;
-    if (count === 400) {
-      await batch.commit();
-      batch = db.batch();
-      count = 0;
-    }
   }
 
   if (count > 0) await batch.commit();
+  // Admin-created cards may not have a seed row. Update only their browse
+  // metadata and index keys, leaving all authored fields intact.
+  const seedIds = new Set(items.map((item, i) => item.id || slugify(item.name || `item-${i}`)));
+  for (const [id, existing] of existingById) {
+    if (seedIds.has(id)) continue;
+    const extra = (browseEnrichment[collectionName] || {})[id] || {};
+    const patch = mergeBrowseFields(existing, {}, extra);
+    if (['places', 'food', 'nightlife', 'kids', 'hotels', 'shopping'].includes(sectionFile)) patch.directoryKeys = directoryKeys({ ...existing, ...patch }, sectionFile);
+    if (Object.entries(patch).some(([key, value]) => !isDeepStrictEqual(value, existing[key]))) await colRef.doc(id).set(patch, { merge: true });
+  }
   console.log(`${sectionFile}: ${added} new, ${updated} changed, ${unchanged} unchanged, ${skippedDeleted} skipped (previously deleted)`);
 }
 
@@ -195,6 +229,15 @@ const SECTIONS = [
 
 async function main() {
   console.log('Starting scheduled Firestore sync...');
+  // Inspect the existing database before writing; never create/reconfigure it.
+  const { FirestoreAdminClient } = require('@google-cloud/firestore').v1;
+  const metadataClient = new FirestoreAdminClient({
+    projectId: serviceAccount.project_id,
+    credentials: { client_email: serviceAccount.client_email, private_key: serviceAccount.private_key },
+  });
+  const [metadata] = await metadataClient.getDatabase({ name: `projects/${serviceAccount.project_id}/databases/(default)` });
+  console.log(`Existing Firestore database: type=${metadata.type}, edition=${metadata.databaseEdition || 'STANDARD (default)'}`);
+  await metadataClient.close();
   let failures = 0;
   for (const section of SECTIONS) {
     try {
@@ -208,4 +251,4 @@ async function main() {
   process.exitCode = failures ? 1 : 0;
 }
 
-main();
+main().catch(error => { console.error('Sync preflight failed:', error.message); process.exitCode = 1; });
